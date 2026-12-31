@@ -699,6 +699,18 @@ def import_cross_section(
     return res
 
 
+def _set_model_field(obj: Any, field_name: str, value: Any) -> bool:
+    """Gán thuộc tính Pydantic an toàn (tránh ValueError khi session_state giữ model cũ sau hot-reload)."""
+    fields = getattr(type(obj), "model_fields", None)
+    if fields is not None:
+        if field_name not in fields:
+            return False
+    elif not hasattr(obj, field_name):
+        return False
+    setattr(obj, field_name, value)
+    return True
+
+
 def apply_cross_section_to_project(
     project: CulvertProject,
     imported: ImportedCrossSection,
@@ -707,37 +719,51 @@ def apply_cross_section_to_project(
     auto_adjust_culvert_if_invalid: bool = True,
 ) -> list[str]:
     """Đồng bộ toàn bộ thông số nền đường và ĐTN bóc tách được vào `CulvertProject`."""
+    from core.models import RoadEmbankment
+
     notes: list[str] = []
 
     if sync_station and imported.ly_trinh:
-        project.info.ly_trinh = imported.ly_trinh
+        _set_model_field(project.info, "ly_trinh", imported.ly_trinh)
         notes.append(f"Đã cập nhật Lý trình: {imported.ly_trinh}")
 
-    # Sync Tab 2: RoadEmbankment
+    # Auto-upgrade stale RoadEmbankment instance (e.g. cached in Streamlit session_state across hot-reload)
     road = project.road
+    if not isinstance(road, RoadEmbankment) or "b_le_dat_trai" not in getattr(type(road), "model_fields", {}):
+        try:
+            road = RoadEmbankment.from_dict(road.model_dump())
+            project.road = road
+        except Exception:
+            pass
+
+    # Sync Tab 2: RoadEmbankment (100% matched to core/models.py fields)
     if imported.b_trai > 0.5:
-        road.b_trai = imported.b_trai
+        _set_model_field(road, "b_trai", imported.b_trai)
     if imported.b_phai > 0.5:
-        road.b_phai = imported.b_phai
-    road.b_mat_trai = imported.b_mat_trai
-    road.b_mat_phai = imported.b_mat_phai
-    road.b_le_giaco_trai = imported.b_le_giaco_trai
-    road.b_le_giaco_phai = imported.b_le_giaco_phai
-    road.b_le_dat_trai = imported.b_le_ngoai_trai
-    road.b_le_dat_phai = imported.b_le_ngoai_phai
-    road.i_mat_trai_pct = imported.i_mat_trai_pct
-    road.i_mat_phai_pct = imported.i_mat_phai_pct
-    road.i_le_trai_pct = imported.i_le_trai_pct
-    road.i_le_phai_pct = imported.i_le_phai_pct
-    road.z_tim = round(imported.z_tim, 2)
-    road.z_vai_trai = round(imported.z_vai_trai, 2)
-    road.z_vai_phai = round(imported.z_vai_phai, 2)
-    road.m_taluy_trai = imported.m_taluy_trai
-    road.m_taluy_phai = imported.m_taluy_phai
-    road.doi_xung = (
-        abs(road.b_trai - road.b_phai) < 0.02
-        and abs(road.z_vai_trai - road.z_vai_phai) < 0.02
-        and abs(road.m_taluy_trai - road.m_taluy_phai) < 0.02
+        _set_model_field(road, "b_phai", imported.b_phai)
+    _set_model_field(road, "b_mat_trai", imported.b_mat_trai)
+    _set_model_field(road, "b_mat_phai", imported.b_mat_phai)
+    _set_model_field(road, "b_le_giaco_trai", imported.b_le_giaco_trai)
+    _set_model_field(road, "b_le_giaco_phai", imported.b_le_giaco_phai)
+    _set_model_field(road, "b_le_dat_trai", imported.b_le_ngoai_trai)
+    _set_model_field(road, "b_le_dat_phai", imported.b_le_ngoai_phai)
+    _set_model_field(road, "i_mat_trai_pct", imported.i_mat_trai_pct)
+    _set_model_field(road, "i_mat_phai_pct", imported.i_mat_phai_pct)
+    _set_model_field(road, "i_le_trai_pct", imported.i_le_trai_pct)
+    _set_model_field(road, "i_le_phai_pct", imported.i_le_phai_pct)
+    _set_model_field(road, "z_tim", round(imported.z_tim, 2))
+    _set_model_field(road, "z_vai_trai", round(imported.z_vai_trai, 2))
+    _set_model_field(road, "z_vai_phai", round(imported.z_vai_phai, 2))
+    _set_model_field(road, "m_taluy_trai", imported.m_taluy_trai)
+    _set_model_field(road, "m_taluy_phai", imported.m_taluy_phai)
+    _set_model_field(
+        road,
+        "doi_xung",
+        (
+            abs(road.b_trai - road.b_phai) < 0.02
+            and abs(road.z_vai_trai - road.z_vai_phai) < 0.02
+            and abs(road.m_taluy_trai - road.m_taluy_phai) < 0.02
+        ),
     )
     notes.append(
         f"Đã đồng bộ Nền đường: B_nền={imported.b_nen:.2f} m, Z_tim={road.z_tim:.2f} m, "

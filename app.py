@@ -66,6 +66,19 @@ st.markdown(
 def _init_state() -> None:
     if "project" not in st.session_state:
         st.session_state.project = CulvertProject()
+    else:
+        # Auto-migrate stale CulvertProject/RoadEmbankment cached in session_state across hot-reloads
+        cur = st.session_state.project
+        if (
+            not isinstance(cur, CulvertProject)
+            or "b_le_dat_trai" not in getattr(type(cur.road), "model_fields", {})
+            or "vat_tren_ngang" not in getattr(type(cur.section), "model_fields", {})
+            or "dx_cong" not in getattr(type(cur.info), "model_fields", {})
+        ):
+            try:
+                st.session_state.project = CulvertProject.from_dict(cur.model_dump())
+            except Exception:
+                st.session_state.project = CulvertProject()
     if "config_version" not in st.session_state:
         st.session_state.config_version = 0
     if "logo_uploader_ver" not in st.session_state:

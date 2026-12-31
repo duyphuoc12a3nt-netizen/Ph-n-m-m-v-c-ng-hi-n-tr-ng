@@ -114,7 +114,37 @@ def test_import_safe_edge_cases() -> None:
     assert len(imp_mm.dtn_points) == 3
     assert abs(imp_mm.dtn_points[0][0] - (-10.0)) < 1e-3
     assert abs(imp_mm.z_tim - 5.2) < 1e-2
-    print("[PASS] Edge cases (manual override + mm unit auto-detect + missing road layers) verified!")
+
+    # Simulate a stale/legacy RoadEmbankment model (missing newer fields) to verify zero ValueError
+    from pydantic import BaseModel
+
+    class LegacyRoad(BaseModel):
+        doi_xung: bool = True
+        b_trai: float = 6.0
+        b_phai: float = 6.0
+        b_mat_trai: float = 3.5
+        b_mat_phai: float = 3.5
+        b_le_giaco_trai: float = 1.5
+        b_le_giaco_phai: float = 1.5
+        z_tim: float = 10.0
+        z_vai_trai: float = 9.88
+        z_vai_phai: float = 9.88
+        m_taluy_trai: float = 1.5
+        m_taluy_phai: float = 1.5
+
+    class DummyProj:
+        def __init__(self):
+            base = CulvertProject()
+            self.info = base.info
+            self.road = LegacyRoad()
+            self.profile = base.profile
+            self.section = base.section
+            self.ground = base.ground
+
+    dummy = DummyProj()
+    notes = apply_cross_section_to_project(dummy, imp_ov)
+    assert dummy.road.b_trai == 13.5 and dummy.road.b_le_dat_trai == 6.0 and notes
+    print("[PASS] Edge cases (manual override + mm unit + stale session model migration) verified!")
 
 
 if __name__ == "__main__":
