@@ -25,6 +25,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 from core.cad_style import load_cad_style_profile
+from core.ctb_parser import get_ctb_pen
 from core.dxf_exporter import _survey_table_rows
 from core.geometry import CulvertGeometry, Point2D, Polygon2D, compute_geometry
 from core.logo_utils import compute_centered_logo_rect, load_logo_png_bytes
@@ -45,19 +46,22 @@ from core.titleblock_spec import (
 
 ColorMode = Literal["monochrome", "color"]
 
-def _build_layer_style() -> dict[str, tuple[float, tuple[float, float, float], list[float] | None]]:
-    """Build PDF CTB/Color style table directly from core/cad_style_profile.json (TDIC-plot.ctb)."""
+def _build_layer_style() -> dict[str, tuple[int, float, tuple[float, float, float], list[float] | None]]:
+    """Build PDF layer style table combining cad_style_profile.json + exact CTB lineweights from core/ctb_profile.json."""
     prof = load_cad_style_profile()
-    out: dict[str, tuple[float, tuple[float, float, float], list[float] | None]] = {}
+    out: dict[str, tuple[int, float, tuple[float, float, float], list[float] | None]] = {}
     for name, cfg in prof["layers"].items():
-        lw = float(cfg["pdf_lineweight_mm"])
+        aci = int(cfg["aci"])
+        pen = get_ctb_pen(aci)
+        ctb_lw = pen.get("lineweight_mm")
+        lw = float(ctb_lw) if ctb_lw is not None else float(cfg["pdf_lineweight_mm"])
         rgb = tuple(float(v) for v in cfg["pdf_rgb"])
         dash = [float(d) for d in cfg["dash_mm"]] if cfg.get("dash_mm") else None
-        out[name] = (lw, (rgb[0], rgb[1], rgb[2]), dash)
+        out[name] = (aci, lw, (rgb[0], rgb[1], rgb[2]), dash)
     return out
 
 
-LAYER_STYLE: dict[str, tuple[float, tuple[float, float, float], list[float] | None]] = _build_layer_style()
+LAYER_STYLE: dict[str, tuple[int, float, tuple[float, float, float], list[float] | None]] = _build_layer_style()
 
 _PDF_FONTS_READY = False
 
@@ -90,21 +94,22 @@ def _set_layer_style(
     override_dash: list[float] | None = None,
     override_lw: float | None = None,
 ) -> None:
-    lw_mm, rgb, dash_mm = LAYER_STYLE.get(layer, (0.18, (0.1, 0.1, 0.1), None))
-    c.setLineWidth((override_lw if override_lw is not None else lw_mm) * mm)
+    aci, lw_mm, cad_rgb, dash_mm = LAYER_STYLE.get(layer, (7, 0.20, (0.1, 0.1, 0.1), None))
+    pen = get_ctb_pen(aci)
+    ctb_lw = pen.get("lineweight_mm")
+    eff_lw = override_lw if override_lw is not None else (float(ctb_lw) if ctb_lw is not None else lw_mm)
+    c.setLineWidth(eff_lw * mm)
+
     if color_mode == "monochrome":
-        if layer == "HATCH_BT":
-            c.setStrokeColorRGB(0.45, 0.45, 0.45)
-            c.setFillColorRGB(0.45, 0.45, 0.45)
-        elif layer == "LOP_DEM_GIACO":
-            c.setStrokeColorRGB(0.30, 0.30, 0.30)
-            c.setFillColorRGB(0.30, 0.30, 0.30)
+        if pen.get("use_object_color") or pen.get("rgb_0_1") is None:
+            r, g, b = cad_rgb
         else:
-            c.setStrokeColorRGB(0.0, 0.0, 0.0)
-            c.setFillColorRGB(0.0, 0.0, 0.0)
+            r, g, b = pen["rgb_0_1"]
+        c.setStrokeColorRGB(r, g, b)
+        c.setFillColorRGB(r, g, b)
     else:
-        c.setStrokeColorRGB(*rgb)
-        c.setFillColorRGB(*rgb)
+        c.setStrokeColorRGB(*cad_rgb)
+        c.setFillColorRGB(*cad_rgb)
 
     dash = override_dash if override_dash is not None else dash_mm
     if dash:
@@ -114,8 +119,6 @@ def _set_layer_style(
 
 
 def _aci_to_rgb(aci: int, color_mode: ColorMode) -> tuple[float, float, float]:
-    if color_mode == "monochrome":
-        return (0.0, 0.0, 0.0)
     mapping = {
         1: (0.80, 0.05, 0.05),
         2: (0.72, 0.45, 0.02),
@@ -126,8 +129,16 @@ def _aci_to_rgb(aci: int, color_mode: ColorMode) -> tuple[float, float, float]:
         7: (0.10, 0.10, 0.10),
         8: (0.40, 0.40, 0.40),
         9: (0.55, 0.55, 0.55),
+        10: (0.82, 0.10, 0.10),
+        30: (0.78, 0.36, 0.04),
     }
-    return mapping.get(aci, (0.05, 0.05, 0.05))
+    cad_rgb = mapping.get(aci, (0.05, 0.05, 0.05))
+    if color_mode == "monochrome":
+        pen = get_ctb_pen(aci)
+        if not pen.get("use_object_color") and pen.get("rgb_0_1") is not None:
+            r, g, b = pen["rgb_0_1"]
+            return (float(r), float(g), float(b))
+    return cad_rgb
 
 
 def _draw_scaled_text(
@@ -271,14 +282,14 @@ def _draw_titleblock_pdf(
     template_path: str | Path | None = None,
 ) -> None:
     """Vẽ Khung tên chuẩn A3 (420x297 mm) kèm Logo TDIC vector & chữ Unicode."""
-    # Heavy outer drawing border & titleblock top line
+    # Heavy outer drawing border & titleblock top line (from CTB ACI 1 = 0.40 mm; template inner frame bold)
     _set_layer_style(c, "KHUNG_VIEN", color_mode, override_lw=0.65)
     for x0, y0, x1, y1 in HEAVY_BORDER_RECTS:
         c.rect(x0 * mm, y0 * mm, (x1 - x0) * mm, (y1 - y0) * mm, stroke=1, fill=0)
     for x0, y0, x1, y1 in HEAVY_BORDER_LINES:
         c.line(x0 * mm, y0 * mm, x1 * mm, y1 * mm)
 
-    # Thin internal column/row grid lines
+    # Thin internal column/row grid lines (ACI 3 from CTB, or crisp 0.16 mm for tight titleblock grid)
     _set_layer_style(c, "KHUNG_LUOI", color_mode, override_lw=0.16)
     for x0, y0, x1, y1 in GRID_LINES:
         c.line(x0 * mm, y0 * mm, x1 * mm, y1 * mm)

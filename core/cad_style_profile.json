@@ -17,10 +17,10 @@
     "5": 0.25,
     "6": 0.15,
     "7": 0.30,
-    "8": 0.09,
+    "8": 0.13,
     "9": 0.09,
     "10": 0.20,
-    "30": 0.22
+    "30": 0.20
   },
   "layers": {
     "Defpoints": {
@@ -78,60 +78,60 @@
       "role": "Tường đầu, tường cánh (TDIC-plot ACI 5 = 0.25mm)"
     },
     "SAN_CONG": {
-      "aci": 3,
+      "aci": 30,
       "linetype": "Continuous",
-      "dxf_lineweight": 25,
-      "pdf_lineweight_mm": 0.25,
+      "dxf_lineweight": 20,
+      "pdf_lineweight_mm": 0.20,
       "pdf_rgb": [0.78, 0.36, 0.04],
       "plot": true,
-      "role": "Bê tông sân cống, chân khay (dùng ACI 3 = 0.25mm đen trong TDIC-plot thay vì ACI 30 in màu cam 0.05mm)"
+      "role": "Bê tông sân cống, chân khay (TDIC-plot.ctb ACI 30 = 0.20mm #000000)"
     },
     "LOP_DEM_GIACO": {
       "aci": 9,
       "linetype": "Continuous",
       "dxf_lineweight": 9,
-      "pdf_lineweight_mm": 0.12,
+      "pdf_lineweight_mm": 0.09,
       "pdf_rgb": [0.45, 0.45, 0.45],
       "plot": true,
-      "role": "Lớp đệm bê tông lót/đá dăm, gia cố đá hộc (TDIC-plot ACI 9 = 0.09mm)"
+      "role": "Lớp đệm bê tông lót/đá dăm, gia cố đá hộc (TDIC-plot.ctb ACI 9 = 0.09mm)"
     },
     "DAT_TU_NHIEN": {
       "aci": 8,
       "linetype": "DASHDOT",
-      "dxf_lineweight": 9,
-      "pdf_lineweight_mm": 0.15,
+      "dxf_lineweight": 13,
+      "pdf_lineweight_mm": 0.13,
       "pdf_rgb": [0.35, 0.35, 0.35],
       "dash_mm": [3.0, 1.0, 0.5, 1.0],
       "plot": true,
-      "role": "Đường mặt đất tự nhiên + vạch xiên ĐTN (BẢN VẼ MẪU ACI 8)"
+      "role": "Đường mặt đất tự nhiên + vạch xiên ĐTN (TDIC-plot.ctb ACI 8 = 0.13mm)"
     },
     "HATCH_BT": {
-      "aci": 8,
+      "aci": 9,
       "linetype": "Continuous",
       "dxf_lineweight": 9,
       "pdf_lineweight_mm": 0.09,
       "pdf_rgb": [0.52, 0.52, 0.52],
       "plot": true,
-      "role": "Hatch mặt cắt bê tông/đệm/đá hộc (TDIC-plot ACI 8 = 0.09mm)"
+      "role": "Hatch mặt cắt bê tông/đệm/đá hộc (TDIC-plot.ctb ACI 9 = 0.09mm)"
     },
     "TIM_DUONG": {
-      "aci": 1,
+      "aci": 10,
       "linetype": "CENTER",
-      "dxf_lineweight": 15,
-      "pdf_lineweight_mm": 0.15,
+      "dxf_lineweight": 20,
+      "pdf_lineweight_mm": 0.20,
       "pdf_rgb": [0.82, 0.10, 0.10],
       "dash_mm": [5.0, 1.0, 1.0, 1.0],
       "plot": true,
-      "role": "Trục tim đường & tim cống (BẢN VẼ MẪU layer 'duong tim' ACI 1)"
+      "role": "Trục tim đường & tim cống (ACI 10 đỏ = 0.20mm trong TDIC-plot.ctb)"
     },
     "KICH_THUOC": {
       "aci": 8,
       "linetype": "Continuous",
-      "dxf_lineweight": 9,
-      "pdf_lineweight_mm": 0.09,
+      "dxf_lineweight": 13,
+      "pdf_lineweight_mm": 0.13,
       "pdf_rgb": [0.38, 0.38, 0.38],
       "plot": true,
-      "role": "Đường kích thước & đường gióng (BẢN VẼ MẪU DimStyle '1'/'D75'/'D150'/'D200': dimclrd=8, dimclre=8 => 0.09mm)"
+      "role": "Đường kích thước & đường gióng (TDIC-plot.ctb ACI 8 = 0.13mm)"
     },
     "CAO_DO": {
       "aci": 6,

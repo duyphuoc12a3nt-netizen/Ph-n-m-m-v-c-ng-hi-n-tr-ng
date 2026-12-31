@@ -329,13 +329,19 @@ def test_5_custom_company_logo_7_staff_and_json_compat() -> None:
 
 
 def test_6_cad_style_profile_conformance() -> None:
-    """Test 6: Kiểm tra file DXF xuất ra khớp 100% core/cad_style_profile.json (từ BẢN VẼ MẪU.dwg + TDIC-plot.ctb)."""
+    """Test 6: Kiểm tra file DXF & PDF khớp 100% core/ctb_profile.json (TDIC-plot.ctb) & core/cad_style_profile.json."""
     from core.cad_style import load_cad_style_profile
+    from core.ctb_parser import get_ctb_pen, load_ctb_profile, mm_to_dxf_lineweight
+    from core.pdf_exporter import LAYER_STYLE
 
     prof = load_cad_style_profile()
+    ctb_prof = load_ctb_profile()
+    assert ctb_prof["metadata"]["total_aci_colors"] == 255
+    assert ctb_prof["metadata"]["source_ctb"] == "TDIC-plot.ctb"
+
     doc = ezdxf.readfile(str(OUT_DIR / "test1_cong_chuan.dxf"))
 
-    # Verify DimStyle TL_1_100 matches extracted DWG style (dimtxt=1.8mm, dimasz=1.2mm, clrd=8, clre=8, clrt=4)
+    # Verify DimStyle TL_1_100 matches extracted DWG style
     assert "TL_1_100" in doc.dimstyles
     ds = doc.dimstyles.get("TL_1_100")
     k = 0.1  # 1:100
@@ -347,21 +353,37 @@ def test_6_cad_style_profile_conformance() -> None:
     assert ds.dxf.dimtix == 1
     assert ds.dxf.dimtofl == 1
 
-    # Verify Layer colors/lineweights match TDIC-plot.ctb (especially SAN_CONG ACI=3, KICH_THUOC ACI=8)
-    assert doc.layers.get("SAN_CONG").dxf.color == 3
-    assert doc.layers.get("KICH_THUOC").dxf.color == 8
-    assert doc.layers.get("CONG_BETONG").dxf.lineweight == 30
-    assert doc.layers.get("HATCH_BT").dxf.lineweight == 9
+    # Verify EVERY plotting layer in DXF & PDF matches core/ctb_profile.json lineweights!
+    for lyr_name, cfg in prof["layers"].items():
+        if not cfg.get("plot", True):
+            continue
+        aci = int(cfg["aci"])
+        pen = get_ctb_pen(aci)
+        expected_mm = pen["lineweight_mm"]
+        expected_dxf_lw = mm_to_dxf_lineweight(expected_mm)
+        assert doc.layers.get(lyr_name).dxf.color == aci, f"{lyr_name} ACI mismatch"
+        assert doc.layers.get(lyr_name).dxf.lineweight == expected_dxf_lw, (
+            f"{lyr_name} DXF lw={doc.layers.get(lyr_name).dxf.lineweight} != CTB {expected_dxf_lw}"
+        )
+        pdf_aci, pdf_lw, _, _ = LAYER_STYLE[lyr_name]
+        assert pdf_aci == aci and abs(pdf_lw - expected_mm) < 1e-6, (
+            f"{lyr_name} PDF lw={pdf_lw} != CTB {expected_mm}"
+        )
 
-    # Verify ARIAL_UNI width factor = 0.85 (matching VNARIALN proportions)
+    # Spot-check key ACI -> mm mappings from TDIC-plot.ctb
+    assert doc.layers.get("KHUNG_VIEN").dxf.lineweight == 40   # ACI 1 -> 0.40 mm
+    assert doc.layers.get("CONG_BETONG").dxf.lineweight == 30  # ACI 4 -> 0.30 mm
+    assert doc.layers.get("NEN_DUONG").dxf.lineweight == 25    # ACI 2 -> 0.25 mm
+    assert doc.layers.get("SAN_CONG").dxf.lineweight == 20     # ACI 30 -> 0.20 mm
+    assert doc.layers.get("KICH_THUOC").dxf.lineweight == 13   # ACI 8 -> 0.13 mm
+    assert doc.layers.get("HATCH_BT").dxf.lineweight == 9      # ACI 9 -> 0.09 mm
+
+    # Verify ARIAL_UNI width factor = 0.85 & underlined 3.0mm titles
     assert abs(doc.styles.get("ARIAL_UNI").dxf.width - 0.85) < 1e-6
-
-    # Verify underlined 3.0mm view titles exist in ModelSpace
     titles = [e.dxf.text for e in doc.modelspace().query("TEXT") if "%%UMẶT CẮT DỌC" in e.dxf.text]
     assert len(titles) == 1
-    assert prof["metadata"]["source_ctb"] == "TDIC-plot.ctb"
 
-    print("[PASS] Test 6: DXF layers, DimStyle, ARIAL_UNI width=0.85, and underlined 3.0mm titles match BẢN VẼ MẪU.dwg!")
+    print("[PASS] Test 6: All 255 CTB colors & every DXF/PDF Layer lineweight match core/ctb_profile.json (TDIC-plot.ctb)!")
 
 
 if __name__ == "__main__":

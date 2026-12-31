@@ -1,0 +1,6409 @@
+{
+  "metadata": {
+    "source_ctb": "TDIC-plot.ctb",
+    "header_bytes_stripped": 60,
+    "description": "",
+    "scale_factor": 1.0,
+    "apply_factor": false,
+    "display_units": "mm",
+    "total_aci_colors": 255
+  },
+  "custom_lineweight_table_mm": {
+    "0": 0.0,
+    "1": 0.05,
+    "2": 0.09,
+    "3": 0.1,
+    "4": 0.13,
+    "5": 0.15,
+    "6": 0.18,
+    "7": 0.2,
+    "8": 0.25,
+    "9": 0.3,
+    "10": 0.35,
+    "11": 0.4,
+    "12": 0.45,
+    "13": 0.5,
+    "14": 0.53,
+    "15": 0.6,
+    "16": 0.65,
+    "17": 0.7,
+    "18": 0.8,
+    "19": 0.9,
+    "20": 1.0,
+    "21": 1.06,
+    "22": 1.2,
+    "23": 1.4,
+    "24": 1.58,
+    "25": 2.0,
+    "26": 2.11
+  },
+  "aci_styles": {
+    "1": {
+      "aci": 1,
+      "name": "Color_1",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 11,
+      "lineweight_mm": 0.4,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "2": {
+      "aci": 2,
+      "name": "Color_2",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 8,
+      "lineweight_mm": 0.25,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "3": {
+      "aci": 3,
+      "name": "Color_3",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 8,
+      "lineweight_mm": 0.25,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "4": {
+      "aci": 4,
+      "name": "Color_4",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 9,
+      "lineweight_mm": 0.3,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "5": {
+      "aci": 5,
+      "name": "Color_5",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 8,
+      "lineweight_mm": 0.25,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "6": {
+      "aci": 6,
+      "name": "Color_6",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 5,
+      "lineweight_mm": 0.15,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "7": {
+      "aci": 7,
+      "name": "Color_7",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 9,
+      "lineweight_mm": 0.3,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "8": {
+      "aci": 8,
+      "name": "Color_8",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 4,
+      "lineweight_mm": 0.13,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "9": {
+      "aci": 9,
+      "name": "Color_9",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 2,
+      "lineweight_mm": 0.09,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "10": {
+      "aci": 10,
+      "name": "Color_10",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "11": {
+      "aci": 11,
+      "name": "Color_11",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "12": {
+      "aci": 12,
+      "name": "Color_12",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "13": {
+      "aci": 13,
+      "name": "Color_13",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "14": {
+      "aci": 14,
+      "name": "Color_14",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "15": {
+      "aci": 15,
+      "name": "Color_15",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "16": {
+      "aci": 16,
+      "name": "Color_16",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "17": {
+      "aci": 17,
+      "name": "Color_17",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "18": {
+      "aci": 18,
+      "name": "Color_18",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "19": {
+      "aci": 19,
+      "name": "Color_19",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "20": {
+      "aci": 20,
+      "name": "Color_20",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "21": {
+      "aci": 21,
+      "name": "Color_21",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "22": {
+      "aci": 22,
+      "name": "Color_22",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "23": {
+      "aci": 23,
+      "name": "Color_23",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "24": {
+      "aci": 24,
+      "name": "Color_24",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "25": {
+      "aci": 25,
+      "name": "Color_25",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "26": {
+      "aci": 26,
+      "name": "Color_26",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "27": {
+      "aci": 27,
+      "name": "Color_27",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "28": {
+      "aci": 28,
+      "name": "Color_28",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "29": {
+      "aci": 29,
+      "name": "Color_29",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "30": {
+      "aci": 30,
+      "name": "Color_30",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "31": {
+      "aci": 31,
+      "name": "Color_31",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "32": {
+      "aci": 32,
+      "name": "Color_32",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "33": {
+      "aci": 33,
+      "name": "Color_33",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "34": {
+      "aci": 34,
+      "name": "Color_34",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 80,
+      "lineweight_index": 3,
+      "lineweight_mm": 0.1,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        51,
+        51,
+        51
+      ],
+      "rgb_0_1": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "hex": "#333333",
+      "dither": true,
+      "grayscale": false
+    },
+    "35": {
+      "aci": 35,
+      "name": "Color_35",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "36": {
+      "aci": 36,
+      "name": "Color_36",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "37": {
+      "aci": 37,
+      "name": "Color_37",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "38": {
+      "aci": 38,
+      "name": "Color_38",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "39": {
+      "aci": 39,
+      "name": "Color_39",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "40": {
+      "aci": 40,
+      "name": "Color_40",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "41": {
+      "aci": 41,
+      "name": "Color_41",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "42": {
+      "aci": 42,
+      "name": "Color_42",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "43": {
+      "aci": 43,
+      "name": "Color_43",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "44": {
+      "aci": 44,
+      "name": "Color_44",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "45": {
+      "aci": 45,
+      "name": "Color_45",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "46": {
+      "aci": 46,
+      "name": "Color_46",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "47": {
+      "aci": 47,
+      "name": "Color_47",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "48": {
+      "aci": 48,
+      "name": "Color_48",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "49": {
+      "aci": 49,
+      "name": "Color_49",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "50": {
+      "aci": 50,
+      "name": "Color_50",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "51": {
+      "aci": 51,
+      "name": "Color_51",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "52": {
+      "aci": 52,
+      "name": "Color_52",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "53": {
+      "aci": 53,
+      "name": "Color_53",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "54": {
+      "aci": 54,
+      "name": "Color_54",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "55": {
+      "aci": 55,
+      "name": "Color_55",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "56": {
+      "aci": 56,
+      "name": "Color_56",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "57": {
+      "aci": 57,
+      "name": "Color_57",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "58": {
+      "aci": 58,
+      "name": "Color_58",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "59": {
+      "aci": 59,
+      "name": "Color_59",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "60": {
+      "aci": 60,
+      "name": "Color_60",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "61": {
+      "aci": 61,
+      "name": "Color_61",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "62": {
+      "aci": 62,
+      "name": "Color_62",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "63": {
+      "aci": 63,
+      "name": "Color_63",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "64": {
+      "aci": 64,
+      "name": "Color_64",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "65": {
+      "aci": 65,
+      "name": "Color_65",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "66": {
+      "aci": 66,
+      "name": "Color_66",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "67": {
+      "aci": 67,
+      "name": "Color_67",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "68": {
+      "aci": 68,
+      "name": "Color_68",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "69": {
+      "aci": 69,
+      "name": "Color_69",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "70": {
+      "aci": 70,
+      "name": "Color_70",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "71": {
+      "aci": 71,
+      "name": "Color_71",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "72": {
+      "aci": 72,
+      "name": "Color_72",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "73": {
+      "aci": 73,
+      "name": "Color_73",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "74": {
+      "aci": 74,
+      "name": "Color_74",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "75": {
+      "aci": 75,
+      "name": "Color_75",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "76": {
+      "aci": 76,
+      "name": "Color_76",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "77": {
+      "aci": 77,
+      "name": "Color_77",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "78": {
+      "aci": 78,
+      "name": "Color_78",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "79": {
+      "aci": 79,
+      "name": "Color_79",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "80": {
+      "aci": 80,
+      "name": "Color_80",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "81": {
+      "aci": 81,
+      "name": "Color_81",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "82": {
+      "aci": 82,
+      "name": "Color_82",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "83": {
+      "aci": 83,
+      "name": "Color_83",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "84": {
+      "aci": 84,
+      "name": "Color_84",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "85": {
+      "aci": 85,
+      "name": "Color_85",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "86": {
+      "aci": 86,
+      "name": "Color_86",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "87": {
+      "aci": 87,
+      "name": "Color_87",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "88": {
+      "aci": 88,
+      "name": "Color_88",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "89": {
+      "aci": 89,
+      "name": "Color_89",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "90": {
+      "aci": 90,
+      "name": "Color_90",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "91": {
+      "aci": 91,
+      "name": "Color_91",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "92": {
+      "aci": 92,
+      "name": "Color_92",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "93": {
+      "aci": 93,
+      "name": "Color_93",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "94": {
+      "aci": 94,
+      "name": "Color_94",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "95": {
+      "aci": 95,
+      "name": "Color_95",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "96": {
+      "aci": 96,
+      "name": "Color_96",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "97": {
+      "aci": 97,
+      "name": "Color_97",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "98": {
+      "aci": 98,
+      "name": "Color_98",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "99": {
+      "aci": 99,
+      "name": "Color_99",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "100": {
+      "aci": 100,
+      "name": "Color_100",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "101": {
+      "aci": 101,
+      "name": "Color_101",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "102": {
+      "aci": 102,
+      "name": "Color_102",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "103": {
+      "aci": 103,
+      "name": "Color_103",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "104": {
+      "aci": 104,
+      "name": "Color_104",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "105": {
+      "aci": 105,
+      "name": "Color_105",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "106": {
+      "aci": 106,
+      "name": "Color_106",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "107": {
+      "aci": 107,
+      "name": "Color_107",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "108": {
+      "aci": 108,
+      "name": "Color_108",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "109": {
+      "aci": 109,
+      "name": "Color_109",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "110": {
+      "aci": 110,
+      "name": "Color_110",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "111": {
+      "aci": 111,
+      "name": "Color_111",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "112": {
+      "aci": 112,
+      "name": "Color_112",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "113": {
+      "aci": 113,
+      "name": "Color_113",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "114": {
+      "aci": 114,
+      "name": "Color_114",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "115": {
+      "aci": 115,
+      "name": "Color_115",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "116": {
+      "aci": 116,
+      "name": "Color_116",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "117": {
+      "aci": 117,
+      "name": "Color_117",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "118": {
+      "aci": 118,
+      "name": "Color_118",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "119": {
+      "aci": 119,
+      "name": "Color_119",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "120": {
+      "aci": 120,
+      "name": "Color_120",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "121": {
+      "aci": 121,
+      "name": "Color_121",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "122": {
+      "aci": 122,
+      "name": "Color_122",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "123": {
+      "aci": 123,
+      "name": "Color_123",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "124": {
+      "aci": 124,
+      "name": "Color_124",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "125": {
+      "aci": 125,
+      "name": "Color_125",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "126": {
+      "aci": 126,
+      "name": "Color_126",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "127": {
+      "aci": 127,
+      "name": "Color_127",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "128": {
+      "aci": 128,
+      "name": "Color_128",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "129": {
+      "aci": 129,
+      "name": "Color_129",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "130": {
+      "aci": 130,
+      "name": "Color_130",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "131": {
+      "aci": 131,
+      "name": "Color_131",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "132": {
+      "aci": 132,
+      "name": "Color_132",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "133": {
+      "aci": 133,
+      "name": "Color_133",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "134": {
+      "aci": 134,
+      "name": "Color_134",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "135": {
+      "aci": 135,
+      "name": "Color_135",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "136": {
+      "aci": 136,
+      "name": "Color_136",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "137": {
+      "aci": 137,
+      "name": "Color_137",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "138": {
+      "aci": 138,
+      "name": "Color_138",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "139": {
+      "aci": 139,
+      "name": "Color_139",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "140": {
+      "aci": 140,
+      "name": "Color_140",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "141": {
+      "aci": 141,
+      "name": "Color_141",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "142": {
+      "aci": 142,
+      "name": "Color_142",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "143": {
+      "aci": 143,
+      "name": "Color_143",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "144": {
+      "aci": 144,
+      "name": "Color_144",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "145": {
+      "aci": 145,
+      "name": "Color_145",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "146": {
+      "aci": 146,
+      "name": "Color_146",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "147": {
+      "aci": 147,
+      "name": "Color_147",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "148": {
+      "aci": 148,
+      "name": "Color_148",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "149": {
+      "aci": 149,
+      "name": "Color_149",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "150": {
+      "aci": 150,
+      "name": "Color_150",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "151": {
+      "aci": 151,
+      "name": "Color_151",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "152": {
+      "aci": 152,
+      "name": "Color_152",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "153": {
+      "aci": 153,
+      "name": "Color_153",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "154": {
+      "aci": 154,
+      "name": "Color_154",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "155": {
+      "aci": 155,
+      "name": "Color_155",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 3,
+      "lineweight_mm": 0.1,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "156": {
+      "aci": 156,
+      "name": "Color_156",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "157": {
+      "aci": 157,
+      "name": "Color_157",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "158": {
+      "aci": 158,
+      "name": "Color_158",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "159": {
+      "aci": 159,
+      "name": "Color_159",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "160": {
+      "aci": 160,
+      "name": "Color_160",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "161": {
+      "aci": 161,
+      "name": "Color_161",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "162": {
+      "aci": 162,
+      "name": "Color_162",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "163": {
+      "aci": 163,
+      "name": "Color_163",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "164": {
+      "aci": 164,
+      "name": "Color_164",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "165": {
+      "aci": 165,
+      "name": "Color_165",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "166": {
+      "aci": 166,
+      "name": "Color_166",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "167": {
+      "aci": 167,
+      "name": "Color_167",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "168": {
+      "aci": 168,
+      "name": "Color_168",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "169": {
+      "aci": 169,
+      "name": "Color_169",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "170": {
+      "aci": 170,
+      "name": "Color_170",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "171": {
+      "aci": 171,
+      "name": "Color_171",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "172": {
+      "aci": 172,
+      "name": "Color_172",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "173": {
+      "aci": 173,
+      "name": "Color_173",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "174": {
+      "aci": 174,
+      "name": "Color_174",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "175": {
+      "aci": 175,
+      "name": "Color_175",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "176": {
+      "aci": 176,
+      "name": "Color_176",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "177": {
+      "aci": 177,
+      "name": "Color_177",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "178": {
+      "aci": 178,
+      "name": "Color_178",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "179": {
+      "aci": 179,
+      "name": "Color_179",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "180": {
+      "aci": 180,
+      "name": "Color_180",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "181": {
+      "aci": 181,
+      "name": "Color_181",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "182": {
+      "aci": 182,
+      "name": "Color_182",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "183": {
+      "aci": 183,
+      "name": "Color_183",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "184": {
+      "aci": 184,
+      "name": "Color_184",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "185": {
+      "aci": 185,
+      "name": "Color_185",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "186": {
+      "aci": 186,
+      "name": "Color_186",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "187": {
+      "aci": 187,
+      "name": "Color_187",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "188": {
+      "aci": 188,
+      "name": "Color_188",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "189": {
+      "aci": 189,
+      "name": "Color_189",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "190": {
+      "aci": 190,
+      "name": "Color_190",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "191": {
+      "aci": 191,
+      "name": "Color_191",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "192": {
+      "aci": 192,
+      "name": "Color_192",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "193": {
+      "aci": 193,
+      "name": "Color_193",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "194": {
+      "aci": 194,
+      "name": "Color_194",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "195": {
+      "aci": 195,
+      "name": "Color_195",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "196": {
+      "aci": 196,
+      "name": "Color_196",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "197": {
+      "aci": 197,
+      "name": "Color_197",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "198": {
+      "aci": 198,
+      "name": "Color_198",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "199": {
+      "aci": 199,
+      "name": "Color_199",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "200": {
+      "aci": 200,
+      "name": "Color_200",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "201": {
+      "aci": 201,
+      "name": "Color_201",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "202": {
+      "aci": 202,
+      "name": "Color_202",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "203": {
+      "aci": 203,
+      "name": "Color_203",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "204": {
+      "aci": 204,
+      "name": "Color_204",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "205": {
+      "aci": 205,
+      "name": "Color_205",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "206": {
+      "aci": 206,
+      "name": "Color_206",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "207": {
+      "aci": 207,
+      "name": "Color_207",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "208": {
+      "aci": 208,
+      "name": "Color_208",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "209": {
+      "aci": 209,
+      "name": "Color_209",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "210": {
+      "aci": 210,
+      "name": "Color_210",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "211": {
+      "aci": 211,
+      "name": "Color_211",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "212": {
+      "aci": 212,
+      "name": "Color_212",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "213": {
+      "aci": 213,
+      "name": "Color_213",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "214": {
+      "aci": 214,
+      "name": "Color_214",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "215": {
+      "aci": 215,
+      "name": "Color_215",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "216": {
+      "aci": 216,
+      "name": "Color_216",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "217": {
+      "aci": 217,
+      "name": "Color_217",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "218": {
+      "aci": 218,
+      "name": "Color_218",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "219": {
+      "aci": 219,
+      "name": "Color_219",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "220": {
+      "aci": 220,
+      "name": "Color_220",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "221": {
+      "aci": 221,
+      "name": "Color_221",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "222": {
+      "aci": 222,
+      "name": "Color_222",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "223": {
+      "aci": 223,
+      "name": "Color_223",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "224": {
+      "aci": 224,
+      "name": "Color_224",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "225": {
+      "aci": 225,
+      "name": "Color_225",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "226": {
+      "aci": 226,
+      "name": "Color_226",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "227": {
+      "aci": 227,
+      "name": "Color_227",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "228": {
+      "aci": 228,
+      "name": "Color_228",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "229": {
+      "aci": 229,
+      "name": "Color_229",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "230": {
+      "aci": 230,
+      "name": "Color_230",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "231": {
+      "aci": 231,
+      "name": "Color_231",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "232": {
+      "aci": 232,
+      "name": "Color_232",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "233": {
+      "aci": 233,
+      "name": "Color_233",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "234": {
+      "aci": 234,
+      "name": "Color_234",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "235": {
+      "aci": 235,
+      "name": "Color_235",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "236": {
+      "aci": 236,
+      "name": "Color_236",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "237": {
+      "aci": 237,
+      "name": "Color_237",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "238": {
+      "aci": 238,
+      "name": "Color_238",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "239": {
+      "aci": 239,
+      "name": "Color_239",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "240": {
+      "aci": 240,
+      "name": "Color_240",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "241": {
+      "aci": 241,
+      "name": "Color_241",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "242": {
+      "aci": 242,
+      "name": "Color_242",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "243": {
+      "aci": 243,
+      "name": "Color_243",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "244": {
+      "aci": 244,
+      "name": "Color_244",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "245": {
+      "aci": 245,
+      "name": "Color_245",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "246": {
+      "aci": 246,
+      "name": "Color_246",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "247": {
+      "aci": 247,
+      "name": "Color_247",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "248": {
+      "aci": 248,
+      "name": "Color_248",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "249": {
+      "aci": 249,
+      "name": "Color_249",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "250": {
+      "aci": 250,
+      "name": "Color_250",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "251": {
+      "aci": 251,
+      "name": "Color_251",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "252": {
+      "aci": 252,
+      "name": "Color_252",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "253": {
+      "aci": 253,
+      "name": "Color_253",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "254": {
+      "aci": 254,
+      "name": "Color_254",
+      "color_raw": -1023410176,
+      "mode_color_raw": -1023410176,
+      "color_policy": 5,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": false,
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "rgb_0_1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hex": "#000000",
+      "dither": true,
+      "grayscale": false
+    },
+    "255": {
+      "aci": 255,
+      "name": "Color_255",
+      "color_raw": -1006632961,
+      "mode_color_raw": -1006632961,
+      "color_policy": 1,
+      "screen": 100,
+      "lineweight_index": 7,
+      "lineweight_mm": 0.2,
+      "linetype_index": 31,
+      "use_object_color": true,
+      "rgb": null,
+      "rgb_0_1": null,
+      "hex": null,
+      "dither": true,
+      "grayscale": false
+    }
+  }
+}

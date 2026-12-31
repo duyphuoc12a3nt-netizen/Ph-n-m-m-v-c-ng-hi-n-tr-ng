@@ -21,6 +21,7 @@ import ezdxf
 from ezdxf.enums import TextEntityAlignment
 
 from core.cad_style import load_cad_style_profile
+from core.ctb_parser import get_ctb_pen, mm_to_dxf_lineweight
 from core.geometry import CulvertGeometry, Point2D, Polygon2D, compute_geometry
 from core.logo_utils import compute_centered_logo_rect, ensure_logo_png_file
 from core.models import CulvertProject
@@ -45,19 +46,23 @@ from core.titleblock_spec import (
 )
 
 def _get_layer_specs() -> list[tuple[str, int, str, int, bool]]:
-    """Build layer specifications directly from core/cad_style_profile.json."""
+    """Build layer specifications from cad_style_profile.json with lineweights driven by core/ctb_profile.json."""
     prof = load_cad_style_profile()
     specs: list[tuple[str, int, str, int, bool]] = []
     for name, cfg in prof["layers"].items():
-        specs.append(
-            (
-                name,
-                int(cfg["aci"]),
-                str(cfg["linetype"]),
-                int(cfg["dxf_lineweight"]),
-                bool(cfg.get("plot", True)),
+        aci = int(cfg["aci"])
+        plot_flag = bool(cfg.get("plot", True))
+        if not plot_flag:
+            dxf_lw = 0
+        else:
+            pen = get_ctb_pen(aci)
+            ctb_lw_mm = pen.get("lineweight_mm")
+            dxf_lw = (
+                mm_to_dxf_lineweight(ctb_lw_mm)
+                if ctb_lw_mm is not None
+                else int(cfg["dxf_lineweight"])
             )
-        )
+        specs.append((name, aci, str(cfg["linetype"]), dxf_lw, plot_flag))
     return specs
 
 
