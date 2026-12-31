@@ -1,0 +1,246 @@
+{
+  "metadata": {
+    "source_dwg": "BẢN VẼ MẪU.dwg",
+    "converted_dxf": "_ref_cache/mau_dwg_converted.dxf",
+    "source_layout": "KM64+88.61",
+    "source_ctb": "TDIC-plot.ctb",
+    "paper_size": "A3",
+    "sample_insunits": 4,
+    "app_model_units": "meters",
+    "notes": "Extracted directly from BẢN VẼ MẪU.dwg (AutoCAD 2024 accoreconsole) and TDIC-plot.ctb. All paper sizes are in mm on A3 sheet; scale to meters in Model Space by multiplying by k = S / 1000.0."
+  },
+  "ctb_pen_table_mm": {
+    "1": 0.40,
+    "2": 0.25,
+    "3": 0.25,
+    "4": 0.30,
+    "5": 0.25,
+    "6": 0.15,
+    "7": 0.30,
+    "8": 0.09,
+    "9": 0.09,
+    "10": 0.20,
+    "30": 0.22
+  },
+  "layers": {
+    "Defpoints": {
+      "aci": 7,
+      "linetype": "Continuous",
+      "dxf_lineweight": 0,
+      "pdf_lineweight_mm": 0.0,
+      "pdf_rgb": [0.1, 0.1, 0.1],
+      "plot": false,
+      "role": "Viền khổ giấy A3 (không in)"
+    },
+    "KHUNG_VIEN": {
+      "aci": 1,
+      "linetype": "Continuous",
+      "dxf_lineweight": 40,
+      "pdf_lineweight_mm": 0.40,
+      "pdf_rgb": [0.80, 0.05, 0.05],
+      "plot": true,
+      "role": "Viền khung bản vẽ & đỉnh khung tên (TDIC-plot ACI 1 = 0.40mm; polyline const_width 0.7mm trên khung mẫu)"
+    },
+    "KHUNG_LUOI": {
+      "aci": 3,
+      "linetype": "Continuous",
+      "dxf_lineweight": 15,
+      "pdf_lineweight_mm": 0.15,
+      "pdf_rgb": [0.05, 0.48, 0.15],
+      "plot": true,
+      "role": "Đường chia ô khung tên & lưới bảng"
+    },
+    "NEN_DUONG": {
+      "aci": 2,
+      "linetype": "Continuous",
+      "dxf_lineweight": 25,
+      "pdf_lineweight_mm": 0.25,
+      "pdf_rgb": [0.72, 0.45, 0.02],
+      "plot": true,
+      "role": "Mặt đường, vai đường, mái taluy (TDIC-plot ACI 2 = 0.25mm)"
+    },
+    "CONG_BETONG": {
+      "aci": 4,
+      "linetype": "Continuous",
+      "dxf_lineweight": 30,
+      "pdf_lineweight_mm": 0.30,
+      "pdf_rgb": [0.00, 0.50, 0.65],
+      "plot": true,
+      "role": "Đường bao thân cống hộp BTCT, vát nách (TDIC-plot ACI 4 = 0.30mm)"
+    },
+    "TUONG_DAU_CANH": {
+      "aci": 5,
+      "linetype": "Continuous",
+      "dxf_lineweight": 25,
+      "pdf_lineweight_mm": 0.25,
+      "pdf_rgb": [0.08, 0.28, 0.72],
+      "plot": true,
+      "role": "Tường đầu, tường cánh (TDIC-plot ACI 5 = 0.25mm)"
+    },
+    "SAN_CONG": {
+      "aci": 3,
+      "linetype": "Continuous",
+      "dxf_lineweight": 25,
+      "pdf_lineweight_mm": 0.25,
+      "pdf_rgb": [0.78, 0.36, 0.04],
+      "plot": true,
+      "role": "Bê tông sân cống, chân khay (dùng ACI 3 = 0.25mm đen trong TDIC-plot thay vì ACI 30 in màu cam 0.05mm)"
+    },
+    "LOP_DEM_GIACO": {
+      "aci": 9,
+      "linetype": "Continuous",
+      "dxf_lineweight": 9,
+      "pdf_lineweight_mm": 0.12,
+      "pdf_rgb": [0.45, 0.45, 0.45],
+      "plot": true,
+      "role": "Lớp đệm bê tông lót/đá dăm, gia cố đá hộc (TDIC-plot ACI 9 = 0.09mm)"
+    },
+    "DAT_TU_NHIEN": {
+      "aci": 8,
+      "linetype": "DASHDOT",
+      "dxf_lineweight": 9,
+      "pdf_lineweight_mm": 0.15,
+      "pdf_rgb": [0.35, 0.35, 0.35],
+      "dash_mm": [3.0, 1.0, 0.5, 1.0],
+      "plot": true,
+      "role": "Đường mặt đất tự nhiên + vạch xiên ĐTN (BẢN VẼ MẪU ACI 8)"
+    },
+    "HATCH_BT": {
+      "aci": 8,
+      "linetype": "Continuous",
+      "dxf_lineweight": 9,
+      "pdf_lineweight_mm": 0.09,
+      "pdf_rgb": [0.52, 0.52, 0.52],
+      "plot": true,
+      "role": "Hatch mặt cắt bê tông/đệm/đá hộc (TDIC-plot ACI 8 = 0.09mm)"
+    },
+    "TIM_DUONG": {
+      "aci": 1,
+      "linetype": "CENTER",
+      "dxf_lineweight": 15,
+      "pdf_lineweight_mm": 0.15,
+      "pdf_rgb": [0.82, 0.10, 0.10],
+      "dash_mm": [5.0, 1.0, 1.0, 1.0],
+      "plot": true,
+      "role": "Trục tim đường & tim cống (BẢN VẼ MẪU layer 'duong tim' ACI 1)"
+    },
+    "KICH_THUOC": {
+      "aci": 8,
+      "linetype": "Continuous",
+      "dxf_lineweight": 9,
+      "pdf_lineweight_mm": 0.09,
+      "pdf_rgb": [0.38, 0.38, 0.38],
+      "plot": true,
+      "role": "Đường kích thước & đường gióng (BẢN VẼ MẪU DimStyle '1'/'D75'/'D150'/'D200': dimclrd=8, dimclre=8 => 0.09mm)"
+    },
+    "CAO_DO": {
+      "aci": 6,
+      "linetype": "Continuous",
+      "dxf_lineweight": 15,
+      "pdf_lineweight_mm": 0.15,
+      "pdf_rgb": [0.58, 0.08, 0.58],
+      "plot": true,
+      "role": "Ký hiệu cao độ CD & mũi tên độ dốc mx1 (TDIC-plot ACI 6 = 0.15mm)"
+    },
+    "GHI_CHU": {
+      "aci": 7,
+      "linetype": "Continuous",
+      "dxf_lineweight": 25,
+      "pdf_lineweight_mm": 0.22,
+      "pdf_rgb": [0.10, 0.10, 0.10],
+      "plot": true,
+      "role": "Tiêu đề hình chiếu, ghi chú kỹ thuật, bảng thông số"
+    }
+  },
+  "text_styles": {
+    "ARIAL_UNI": {
+      "font": "arial.ttf",
+      "width_factor": 0.85,
+      "notes": "Unicode Arial co ngang 0.85 tương đương tỷ lệ VNARIALN.TTF trong BẢN VẼ MẪU.dwg"
+    },
+    "ARIAL_BOLD": {
+      "font": "arialbd.ttf",
+      "width_factor": 0.90,
+      "notes": "Unicode Arial Bold cho tiêu đề hình chiếu & tiêu đề bảng"
+    }
+  },
+  "text_heights_paper_mm": {
+    "view_title": 3.0,
+    "view_title_underline": true,
+    "view_title_aci": 4,
+    "section_label": 2.0,
+    "callout_note": 1.8,
+    "elevation_label": 1.8,
+    "slope_label": 1.6,
+    "dim_text": 1.8,
+    "table_header": 2.1,
+    "table_cell": 1.6
+  },
+  "dimstyle_paper_mm": {
+    "dimtxt": 1.8,
+    "dimasz": 1.2,
+    "dimblk": "",
+    "arrow_type": "closed_filled",
+    "dimexo": 1.0,
+    "dimexo_detail": 0.5,
+    "dimexe": 0.75,
+    "dimgap": 0.55,
+    "dimtad": 1,
+    "dimtih": 0,
+    "dimtoh": 0,
+    "dimtix": 1,
+    "dimtofl": 1,
+    "dimdec": 2,
+    "dimzin": 0,
+    "dimclrd": 8,
+    "dimclre": 8,
+    "dimclrt": 4,
+    "dimtxsty": "ARIAL_UNI",
+    "pdf_dim_line_lw_mm": 0.09,
+    "pdf_dim_text_aci": 4
+  },
+  "symbols_paper_mm": {
+    "elevation_cd": {
+      "triangle_height": 2.0,
+      "triangle_half_width": 0.9,
+      "base_tick_half_width": 0.48,
+      "shelf_length": 8.0,
+      "text_height": 1.8,
+      "triangle_aci": 1,
+      "text_aci": 4
+    },
+    "slope_arrow_mx1": {
+      "max_length": 14.0,
+      "barb_length": 1.75,
+      "barb_half_width": 0.45,
+      "text_height": 1.6,
+      "aci": 6
+    }
+  },
+  "hatches": {
+    "concrete_primary": {
+      "pattern": "AR-CONC",
+      "scale_at_1_100": 0.045,
+      "angle": 0.0,
+      "aci": 8
+    },
+    "concrete_section": {
+      "pattern": "ANSI31",
+      "scale_at_1_100": 0.04,
+      "angle": 0.0,
+      "aci": 8
+    },
+    "bedding_sand": {
+      "pattern": "AR-SAND",
+      "scale_at_1_100": 0.06,
+      "angle": 0.0,
+      "aci": 8
+    },
+    "riprap_stone": {
+      "pattern": "GRAVEL",
+      "scale_at_1_100": 0.065,
+      "angle": 0.0,
+      "aci": 8
+    }
+  }
+}
