@@ -63,6 +63,14 @@ st.markdown(
 )
 
 
+def _safe_set(obj: object, name: str, value: object) -> None:
+    """Gán thuộc tính an toàn cho Pydantic model (chống ValueError khi lệch phiên bản trên Streamlit Cloud)."""
+    try:
+        setattr(obj, name, value)
+    except (ValueError, AttributeError):
+        object.__setattr__(obj, name, value)
+
+
 def _init_state() -> None:
     if "project" not in st.session_state:
         st.session_state.project = CulvertProject()
@@ -176,25 +184,34 @@ with col_in:
         proj.info.che_do_chieu_dai = mode_label
 
         st.markdown("##### Ghi chú 2 hướng đi trên mặt bằng")
-        proj.info.hien_thi_huong_di = st.checkbox(
+        _show_dir = st.checkbox(
             "Hiển thị đường cắt (breakline) & mũi tên hướng đi",
             value=bool(getattr(proj.info, "hien_thi_huong_di", True)),
             key=f"hien_thi_huong_di_{ver}",
         )
+        _safe_set(proj.info, "hien_thi_huong_di", _show_dir)
         hd1, hd2 = st.columns(2)
-        proj.info.huong_di_dau = hd1.text_input(
-            "Hướng 1 (Đầu tuyến / phía dưới mặt bằng)",
-            value=str(getattr(proj.info, "huong_di_dau", "ĐẦU ĐỒ ÁN")),
-            placeholder="VD: ĐẦU ĐỒ ÁN, ĐI ĐÀ NẴNG, KM0+000...",
-            disabled=not proj.info.hien_thi_huong_di,
-            key=f"huong_di_dau_{ver}",
+        _safe_set(
+            proj.info,
+            "huong_di_dau",
+            hd1.text_input(
+                "Hướng 1 (Đầu tuyến / phía dưới mặt bằng)",
+                value=str(getattr(proj.info, "huong_di_dau", "ĐẦU ĐỒ ÁN")),
+                placeholder="VD: ĐẦU ĐỒ ÁN, ĐI ĐÀ NẴNG, KM0+000...",
+                disabled=not _show_dir,
+                key=f"huong_di_dau_{ver}",
+            ),
         )
-        proj.info.huong_di_cuoi = hd2.text_input(
-            "Hướng 2 (Cuối tuyến / phía trên mặt bằng)",
-            value=str(getattr(proj.info, "huong_di_cuoi", "CUỐI ĐỒ ÁN")),
-            placeholder="VD: CUỐI ĐỒ ÁN, ĐI QUẢNG NAM, KM1+500...",
-            disabled=not proj.info.hien_thi_huong_di,
-            key=f"huong_di_cuoi_{ver}",
+        _safe_set(
+            proj.info,
+            "huong_di_cuoi",
+            hd2.text_input(
+                "Hướng 2 (Cuối tuyến / phía trên mặt bằng)",
+                value=str(getattr(proj.info, "huong_di_cuoi", "CUỐI ĐỒ ÁN")),
+                placeholder="VD: CUỐI ĐỒ ÁN, ĐI QUẢNG NAM, KM1+500...",
+                disabled=not _show_dir,
+                key=f"huong_di_cuoi_{ver}",
+            ),
         )
 
         st.divider()
@@ -484,16 +501,31 @@ with col_in:
                 "Lề gia cố / Rãnh đan trái (m)", min_value=0.0, value=float(proj.road.b_le_giaco_trai),
                 step=0.10, format="%.2f", key=f"b_le_t_{ver}",
             )
-            proj.road.b_le_dat_trai = st.number_input(
-                "Lề đất / Vỉa hè trái (m)", min_value=0.0, value=float(proj.road.b_le_dat_trai),
-                step=0.25, format="%.2f", key=f"b_ledat_t_{ver}",
+            _safe_set(
+                proj.road,
+                "b_le_dat_trai",
+                st.number_input(
+                    "Lề đất / Vỉa hè trái (m)", min_value=0.0,
+                    value=float(getattr(proj.road, "b_le_dat_trai", 1.0)),
+                    step=0.25, format="%.2f", key=f"b_ledat_t_{ver}",
+                ),
             )
             il1, il2 = st.columns(2)
-            proj.road.i_mat_trai_pct = il1.number_input(
-                "i_mặt,T (%)", value=float(proj.road.i_mat_trai_pct), step=0.5, format="%.2f", key=f"imat_t_{ver}"
+            _safe_set(
+                proj.road,
+                "i_mat_trai_pct",
+                il1.number_input(
+                    "i_mặt,T (%)", value=float(getattr(proj.road, "i_mat_trai_pct", 2.0)),
+                    step=0.5, format="%.2f", key=f"imat_t_{ver}",
+                ),
             )
-            proj.road.i_le_trai_pct = il2.number_input(
-                "i_lề,T (%)", value=float(proj.road.i_le_trai_pct), step=0.5, format="%.2f", key=f"ile_t_{ver}"
+            _safe_set(
+                proj.road,
+                "i_le_trai_pct",
+                il2.number_input(
+                    "i_lề,T (%)", value=float(getattr(proj.road, "i_le_trai_pct", 2.0)),
+                    step=0.5, format="%.2f", key=f"ile_t_{ver}",
+                ),
             )
             proj.road.z_vai_trai = st.number_input(
                 "Cao độ vai trái Z_vai,T (m)", value=float(proj.road.z_vai_trai),
@@ -510,9 +542,9 @@ with col_in:
                 proj.road.b_phai = proj.road.b_trai
                 proj.road.b_mat_phai = proj.road.b_mat_trai
                 proj.road.b_le_giaco_phai = proj.road.b_le_giaco_trai
-                proj.road.b_le_dat_phai = proj.road.b_le_dat_trai
-                proj.road.i_mat_phai_pct = proj.road.i_mat_trai_pct
-                proj.road.i_le_phai_pct = proj.road.i_le_trai_pct
+                _safe_set(proj.road, "b_le_dat_phai", getattr(proj.road, "b_le_dat_trai", 1.0))
+                _safe_set(proj.road, "i_mat_phai_pct", getattr(proj.road, "i_mat_trai_pct", 2.0))
+                _safe_set(proj.road, "i_le_phai_pct", getattr(proj.road, "i_le_trai_pct", 2.0))
                 proj.road.z_vai_phai = proj.road.z_vai_trai
                 proj.road.m_taluy_phai = proj.road.m_taluy_trai
                 st.info("Đang lấy đối xứng bằng số liệu phía Trái.")
@@ -529,16 +561,31 @@ with col_in:
                     "Lề gia cố / Rãnh đan phải (m)", min_value=0.0, value=float(proj.road.b_le_giaco_phai),
                     step=0.10, format="%.2f", key=f"b_le_p_{ver}",
                 )
-                proj.road.b_le_dat_phai = st.number_input(
-                    "Lề đất / Vỉa hè phải (m)", min_value=0.0, value=float(proj.road.b_le_dat_phai),
-                    step=0.25, format="%.2f", key=f"b_ledat_p_{ver}",
+                _safe_set(
+                    proj.road,
+                    "b_le_dat_phai",
+                    st.number_input(
+                        "Lề đất / Vỉa hè phải (m)", min_value=0.0,
+                        value=float(getattr(proj.road, "b_le_dat_phai", 1.0)),
+                        step=0.25, format="%.2f", key=f"b_ledat_p_{ver}",
+                    ),
                 )
                 ir1, ir2 = st.columns(2)
-                proj.road.i_mat_phai_pct = ir1.number_input(
-                    "i_mặt,P (%)", value=float(proj.road.i_mat_phai_pct), step=0.5, format="%.2f", key=f"imat_p_{ver}"
+                _safe_set(
+                    proj.road,
+                    "i_mat_phai_pct",
+                    ir1.number_input(
+                        "i_mặt,P (%)", value=float(getattr(proj.road, "i_mat_phai_pct", 2.0)),
+                        step=0.5, format="%.2f", key=f"imat_p_{ver}",
+                    ),
                 )
-                proj.road.i_le_phai_pct = ir2.number_input(
-                    "i_lề,P (%)", value=float(proj.road.i_le_phai_pct), step=0.5, format="%.2f", key=f"ile_p_{ver}"
+                _safe_set(
+                    proj.road,
+                    "i_le_phai_pct",
+                    ir2.number_input(
+                        "i_lề,P (%)", value=float(getattr(proj.road, "i_le_phai_pct", 2.0)),
+                        step=0.5, format="%.2f", key=f"ile_p_{ver}",
+                    ),
                 )
                 proj.road.z_vai_phai = st.number_input(
                     "Cao độ vai phải Z_vai,P (m)", value=float(proj.road.z_vai_phai),
@@ -569,13 +616,14 @@ with col_in:
             "hl_and_slope": "3️⃣ Nhập Hạ lưu (Z_HL) + Độ dốc (i %) → Tự tính Z_TL & Z_tim",
             "three_points": "4️⃣ Kiểm tra nhập tay cả 3 cao độ (Z_TL, Z_tim, Z_HL — báo lỗi nếu lệch độ dốc)",
         }
-        proj.profile.che_do_tuyen_doc = st.radio(
+        _sel_td_mode = st.radio(
             "Chế độ khai báo tuyến dọc đáy cống",
             options=td_modes,
             index=td_modes.index(cur_td_mode),
             format_func=lambda m: td_labels[m],
             key=f"che_do_tuyen_doc_{ver}",
         )
+        _safe_set(proj.profile, "che_do_tuyen_doc", _sel_td_mode)
 
         if proj.info.che_do_chieu_dai == "manual":
             l1, l2 = st.columns(2)
@@ -591,7 +639,7 @@ with col_in:
             st.caption("Chiều dài L_TL và L_HL đang tự động giải theo giao điểm bản nắp cống với mái taluy.")
 
         # Editable inputs according to selected mode
-        if proj.profile.che_do_tuyen_doc == "two_ends":
+        if _sel_td_mode == "two_ends":
             p1, p2 = st.columns(2)
             proj.profile.z_day_tl = p1.number_input(
                 "Cao độ đáy Thượng lưu Z_TL (m)", value=float(proj.profile.z_day_tl),
@@ -601,25 +649,35 @@ with col_in:
                 "Cao độ đáy Hạ lưu Z_HL (m)", value=float(proj.profile.z_day_hl),
                 step=0.05, format="%.3f", key=f"z_hl_{ver}",
             )
-        elif proj.profile.che_do_tuyen_doc == "tl_and_slope":
+        elif _sel_td_mode == "tl_and_slope":
             p1, p2 = st.columns(2)
             proj.profile.z_day_tl = p1.number_input(
                 "Cao độ đáy Thượng lưu Z_TL (m)", value=float(proj.profile.z_day_tl),
                 step=0.05, format="%.3f", key=f"z_tl_{ver}",
             )
-            proj.profile.i_cong_pct = p2.number_input(
-                "Độ dốc dọc đáy cống i (%)", value=float(proj.profile.i_cong_pct),
-                step=0.10, format="%.3f", key=f"i_cong_{ver}",
+            _safe_set(
+                proj.profile,
+                "i_cong_pct",
+                p2.number_input(
+                    "Độ dốc dọc đáy cống i (%)",
+                    value=float(getattr(proj.profile, "i_cong_pct", 1.0)),
+                    step=0.10, format="%.3f", key=f"i_cong_{ver}",
+                ),
             )
-        elif proj.profile.che_do_tuyen_doc == "hl_and_slope":
+        elif _sel_td_mode == "hl_and_slope":
             p1, p2 = st.columns(2)
             proj.profile.z_day_hl = p1.number_input(
                 "Cao độ đáy Hạ lưu Z_HL (m)", value=float(proj.profile.z_day_hl),
                 step=0.05, format="%.3f", key=f"z_hl_{ver}",
             )
-            proj.profile.i_cong_pct = p2.number_input(
-                "Độ dốc dọc đáy cống i (%)", value=float(proj.profile.i_cong_pct),
-                step=0.10, format="%.3f", key=f"i_cong_{ver}",
+            _safe_set(
+                proj.profile,
+                "i_cong_pct",
+                p2.number_input(
+                    "Độ dốc dọc đáy cống i (%)",
+                    value=float(getattr(proj.profile, "i_cong_pct", 1.0)),
+                    step=0.10, format="%.3f", key=f"i_cong_{ver}",
+                ),
             )
         else:
             p1, p2, p3 = st.columns(3)
@@ -638,23 +696,29 @@ with col_in:
 
         # Solve immediately to display synchronized auto-computed read-only values
         geom_td = compute_geometry(proj)
-        if proj.profile.che_do_tuyen_doc != "three_points":
-            proj.profile.z_day_tl = round(geom_td.z_day_tl_eff, 4)
-            proj.profile.z_day_tim = round(geom_td.z_day_mid_eff, 4)
-            proj.profile.z_day_hl = round(geom_td.z_day_hl_eff, 4)
-            proj.profile.i_cong_pct = round(geom_td.i_avg_pct, 4)
+        _z_tl_ro = float(getattr(geom_td, "z_day_tl_eff", proj.profile.z_day_tl))
+        _z_mid_ro = float(getattr(geom_td, "z_day_mid_eff", proj.profile.z_day_tim))
+        _z_hl_ro = float(getattr(geom_td, "z_day_hl_eff", proj.profile.z_day_hl))
+        _z_cl_ro = float(getattr(geom_td, "z_day_at_road_cl", _z_mid_ro))
+        _kink_di_ro = float(getattr(geom_td, "kink_di_pct", 0.0))
+        _kink_dz_ro = float(getattr(geom_td, "kink_dz_m", 0.0))
+        if _sel_td_mode != "three_points":
+            proj.profile.z_day_tl = round(_z_tl_ro, 4)
+            proj.profile.z_day_tim = round(_z_mid_ro, 4)
+            proj.profile.z_day_hl = round(_z_hl_ro, 4)
+            _safe_set(proj.profile, "i_cong_pct", round(geom_td.i_avg_pct, 4))
 
         st.markdown("###### Kết quả tuyến dọc đồng bộ (tự tính khớp 1 đường thẳng)")
         ro1, ro2, ro3, ro4 = st.columns(4)
-        ro1.text_input("Z_TL (m)", value=f"{geom_td.z_day_tl_eff:+.3f}", disabled=True, key=f"ro_ztl_{ver}")
-        ro2.text_input("Z_tim đường (X=0)", value=f"{geom_td.z_day_at_road_cl:+.3f}", disabled=True, key=f"ro_ztim_{ver}")
-        ro3.text_input("Z_HL (m)", value=f"{geom_td.z_day_hl_eff:+.3f}", disabled=True, key=f"ro_zhl_{ver}")
+        ro1.text_input("Z_TL (m)", value=f"{_z_tl_ro:+.3f}", disabled=True, key=f"ro_ztl_{ver}")
+        ro2.text_input("Z_tim đường (X=0)", value=f"{_z_cl_ro:+.3f}", disabled=True, key=f"ro_ztim_{ver}")
+        ro3.text_input("Z_HL (m)", value=f"{_z_hl_ro:+.3f}", disabled=True, key=f"ro_zhl_{ver}")
         ro4.text_input("Độ dốc i (%)", value=f"{geom_td.i_avg_pct:.3f} %", disabled=True, key=f"ro_i_{ver}")
 
-        if geom_td.kink_di_pct > 0.01 or geom_td.kink_dz_m > 0.005:
+        if _kink_di_ro > 0.01 or _kink_dz_ro > 0.005:
             st.error(
                 f"⛔ LỖI LỆCH ĐỘ DỐC: i1 = {geom_td.i1_pct:.2f}% ≠ i2 = {geom_td.i2_pct:.2f}% "
-                f"(|Δi| = {geom_td.kink_di_pct:.3f}% > 0.01%, ΔZ = {geom_td.kink_dz_m:.3f} m > 0.005 m). "
+                f"(|Δi| = {_kink_di_ro:.3f}% > 0.01%, ΔZ = {_kink_dz_ro:.3f} m > 0.005 m). "
                 "Vui lòng sửa lại Z_tim cho khớp đường thẳng hoặc chọn chế độ 1–3 để tự động nội suy!"
             )
 
@@ -706,62 +770,73 @@ with col_in:
         ]
         for p_col, (p_lbl, px, py) in zip(p_cols, presets):
             if p_col.button(p_lbl, width="stretch", key=f"vat_pre_{p_lbl}_{ver}"):
-                proj.section.vat_tren_ngang = px
-                proj.section.vat_tren_dung = py
-                proj.section.vat_duoi_ngang = px
-                proj.section.vat_duoi_dung = py
+                _safe_set(proj.section, "vat_tren_ngang", px)
+                _safe_set(proj.section, "vat_tren_dung", py)
+                _safe_set(proj.section, "vat_duoi_ngang", px)
+                _safe_set(proj.section, "vat_duoi_dung", py)
                 proj.section.vat_nach = px
                 st.session_state.config_version += 1
                 st.rerun()
 
-        proj.section.vat_doi_xung = st.checkbox(
+        _vat_sym = st.checkbox(
             "Vát nách đối xứng (Góc trên = Góc dưới)",
-            value=proj.section.vat_doi_xung,
+            value=bool(getattr(proj.section, "vat_doi_xung", True)),
             key=f"vat_sym_{ver}",
         )
+        _safe_set(proj.section, "vat_doi_xung", _vat_sym)
         vt1, vt2 = st.columns(2)
-        proj.section.vat_tren_ngang = vt1.number_input(
+        _v_tx = vt1.number_input(
             "Vát góc trên — Ngang c_t,x (m)",
             min_value=0.0,
             max_value=float(proj.section.b0 * 0.45),
-            value=min(float(proj.section.vat_tren_ngang), float(proj.section.b0 * 0.45)),
+            value=min(float(getattr(proj.section, "vat_tren_ngang", proj.section.vat_nach)), float(proj.section.b0 * 0.45)),
             step=0.05,
             format="%.2f",
             key=f"vat_tx_{ver}",
         )
-        proj.section.vat_tren_dung = vt2.number_input(
+        _safe_set(proj.section, "vat_tren_ngang", _v_tx)
+        _v_ty = vt2.number_input(
             "Vát góc trên — Đứng c_t,y (m)",
             min_value=0.0,
             max_value=float(proj.section.h0 * 0.45),
-            value=min(float(proj.section.vat_tren_dung), float(proj.section.h0 * 0.45)),
+            value=min(float(getattr(proj.section, "vat_tren_dung", proj.section.vat_nach)), float(proj.section.h0 * 0.45)),
             step=0.05,
             format="%.2f",
             key=f"vat_ty_{ver}",
         )
-        if proj.section.vat_doi_xung:
-            proj.section.vat_duoi_ngang = proj.section.vat_tren_ngang
-            proj.section.vat_duoi_dung = proj.section.vat_tren_dung
+        _safe_set(proj.section, "vat_tren_dung", _v_ty)
+        if _vat_sym:
+            _safe_set(proj.section, "vat_duoi_ngang", _v_tx)
+            _safe_set(proj.section, "vat_duoi_dung", _v_ty)
         else:
             vd1, vd2 = st.columns(2)
-            proj.section.vat_duoi_ngang = vd1.number_input(
-                "Vát góc dưới — Ngang c_d,x (m)",
-                min_value=0.0,
-                max_value=float(proj.section.b0 * 0.45),
-                value=min(float(proj.section.vat_duoi_ngang), float(proj.section.b0 * 0.45)),
-                step=0.05,
-                format="%.2f",
-                key=f"vat_dx_{ver}",
+            _safe_set(
+                proj.section,
+                "vat_duoi_ngang",
+                vd1.number_input(
+                    "Vát góc dưới — Ngang c_d,x (m)",
+                    min_value=0.0,
+                    max_value=float(proj.section.b0 * 0.45),
+                    value=min(float(getattr(proj.section, "vat_duoi_ngang", proj.section.vat_nach)), float(proj.section.b0 * 0.45)),
+                    step=0.05,
+                    format="%.2f",
+                    key=f"vat_dx_{ver}",
+                ),
             )
-            proj.section.vat_duoi_dung = vd2.number_input(
-                "Vát góc dưới — Đứng c_d,y (m)",
-                min_value=0.0,
-                max_value=float(proj.section.h0 * 0.45),
-                value=min(float(proj.section.vat_duoi_dung), float(proj.section.h0 * 0.45)),
-                step=0.05,
-                format="%.2f",
-                key=f"vat_dy_{ver}",
+            _safe_set(
+                proj.section,
+                "vat_duoi_dung",
+                vd2.number_input(
+                    "Vát góc dưới — Đứng c_d,y (m)",
+                    min_value=0.0,
+                    max_value=float(proj.section.h0 * 0.45),
+                    value=min(float(getattr(proj.section, "vat_duoi_dung", proj.section.vat_nach)), float(proj.section.h0 * 0.45)),
+                    step=0.05,
+                    format="%.2f",
+                    key=f"vat_dy_{ver}",
+                ),
             )
-        proj.section.vat_nach = proj.section.vat_tren_ngang
+        proj.section.vat_nach = _v_tx
 
         st.info(
             f"Phủ bì thân cống: **B_tổng = {proj.section.total_outer_width:.2f} m** × "
@@ -1122,13 +1197,14 @@ with col_prev:
     # THANH CÔNG CỤ DỊCH CHUYỂN CẢ CỐNG TRÁI / PHẢI SO VỚI TIM ĐƯỜNG
     # ------------------------------------------------------------------
     with st.container(border=True):
+        _cur_dx = float(getattr(proj.info, "dx_cong", 0.0))
         dir_label = (
             "Đúng tim đường (0.00 m)"
-            if abs(proj.info.dx_cong) < 0.01
+            if abs(_cur_dx) < 0.01
             else (
-                f"Dịch Trái / Thượng lưu {abs(proj.info.dx_cong):.2f} m"
-                if proj.info.dx_cong < 0
-                else f"Dịch Phải / Hạ lưu {abs(proj.info.dx_cong):.2f} m"
+                f"Dịch Trái / Thượng lưu {abs(_cur_dx):.2f} m"
+                if _cur_dx < 0
+                else f"Dịch Phải / Hạ lưu {abs(_cur_dx):.2f} m"
             )
         )
         st.caption(f"↔️ **Thanh công cụ dịch toàn bộ cống so với Tim đường (X = 0):** `{dir_label}`")
@@ -1145,9 +1221,9 @@ with col_prev:
         for b_col, (b_lbl, delta) in zip(tb_cols, step_actions):
             if b_col.button(b_lbl, width="stretch", key=f"shift_btn_{b_lbl}_{ver}_{shift_ver}"):
                 if delta is None:
-                    proj.info.dx_cong = 0.0
+                    _safe_set(proj.info, "dx_cong", 0.0)
                 else:
-                    proj.info.dx_cong = round(max(-30.0, min(30.0, proj.info.dx_cong + delta)), 2)
+                    _safe_set(proj.info, "dx_cong", round(max(-30.0, min(30.0, _cur_dx + delta)), 2))
                 st.session_state.shift_ver += 1
                 st.rerun()
 
@@ -1156,27 +1232,28 @@ with col_prev:
             "Kéo dịch cả cống (âm = Trái/TL, dương = Phải/HL, đơn vị m)",
             min_value=-15.0,
             max_value=15.0,
-            value=max(-15.0, min(15.0, float(proj.info.dx_cong))),
+            value=max(-15.0, min(15.0, _cur_dx)),
             step=0.1,
             format="%.1f m",
             label_visibility="collapsed",
             key=f"dx_slider_{ver}_{shift_ver}",
         )
-        if abs(new_dx_slider - proj.info.dx_cong) >= 1e-4 and abs(proj.info.dx_cong) <= 15.0:
-            proj.info.dx_cong = round(float(new_dx_slider), 2)
+        if abs(new_dx_slider - _cur_dx) >= 1e-4 and abs(_cur_dx) <= 15.0:
+            _cur_dx = round(float(new_dx_slider), 2)
+            _safe_set(proj.info, "dx_cong", _cur_dx)
 
         new_dx_num = num_col.number_input(
             "dx (m)",
             min_value=-30.0,
             max_value=30.0,
-            value=float(proj.info.dx_cong),
+            value=_cur_dx,
             step=0.1,
             format="%.2f",
             label_visibility="collapsed",
             key=f"dx_num_{ver}_{shift_ver}",
         )
-        if abs(new_dx_num - proj.info.dx_cong) >= 1e-4:
-            proj.info.dx_cong = round(float(new_dx_num), 2)
+        if abs(new_dx_num - _cur_dx) >= 1e-4:
+            _safe_set(proj.info, "dx_cong", round(float(new_dx_num), 2))
             st.session_state.shift_ver += 1
             st.rerun()
 
