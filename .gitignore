@@ -1,0 +1,33 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local test & reference conversion outputs
+output_test/
+_ref_cache/
+*.log
+
+# Large local reference CAD binaries (keep templates/KHUNG TÊN MẪU.dxf tracked!)
+BẢN VẼ MẪU.dwg
+KHUNG TÊN MẪU.dxf
+
+# Temporary uploaded logos (keep folder structure via .gitkeep)
+assets/logos/*.png
+assets/logos/*.jpg
+assets/logos/*.jpeg
+assets/logos/*.svg
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

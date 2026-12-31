@@ -430,6 +430,186 @@ def test_7_asymmetric_chamfers_and_culvert_shift() -> None:
     )
 
 
+def test_8_plan_breakline_and_directions() -> None:
+    """Test 8: Đường cắt giới hạn (breakline ziczac) & 2 hướng đi trên Mặt bằng (ĐẦU ĐỒ ÁN / CUỐI ĐỒ ÁN)."""
+    proj = CulvertProject()
+    proj.info.huong_di_dau = "ĐẦU ĐỒ ÁN"
+    proj.info.huong_di_cuoi = "CUỐI ĐỒ ÁN"
+    proj.info.hien_thi_huong_di = True
+
+    # Backward-compatible JSON check (missing direction keys must default cleanly)
+    legacy_dict = proj.model_dump()
+    legacy_dict["info"].pop("huong_di_dau", None)
+    legacy_dict["info"].pop("huong_di_cuoi", None)
+    legacy_dict["info"].pop("hien_thi_huong_di", None)
+    restored = CulvertProject.from_dict(legacy_dict)
+    assert restored.info.huong_di_dau == "ĐẦU ĐỒ ÁN"
+    assert restored.info.huong_di_cuoi == "CUỐI ĐỒ ÁN"
+    assert restored.info.hien_thi_huong_di is True
+
+    geom = compute_geometry(proj)
+    dxf_path = OUT_DIR / "test8_breakline_directions.dxf"
+    pdf_ctb = OUT_DIR / "test8_breakline_directions_CTB.pdf"
+    pdf_col = OUT_DIR / "test8_breakline_directions_COLOR.pdf"
+    export_dxf(proj, geom=geom, output_path=dxf_path)
+    export_pdf(proj, geom=geom, output_path=pdf_ctb, color_mode="monochrome")
+    export_pdf(proj, geom=geom, output_path=pdf_col, color_mode="color")
+
+    # Verify DXF: 0 audit errors, 2 zigzag 6-point breaklines, 2 yellow SOLID arrows (ACI 2), 2 green 90° texts (ACI 3)
+    doc = ezdxf.readfile(str(dxf_path))
+    assert len(doc.audit().errors) == 0, f"DXF audit errors: {doc.audit().errors}"
+    msp = doc.modelspace()
+    breaklines = [
+        e for e in msp
+        if e.dxftype() == "LWPOLYLINE" and e.dxf.layer == "KICH_THUOC" and len(e) == 6
+    ]
+    assert len(breaklines) == 2, f"Expected 2 zigzag breaklines, found {len(breaklines)}"
+
+    yellow_arrows = [
+        e for e in msp
+        if e.dxftype() == "SOLID" and e.dxf.layer == "CAO_DO" and e.dxf.color == 2
+    ]
+    assert len(yellow_arrows) == 2, f"Expected 2 yellow (ACI 2) SOLID direction arrows, found {len(yellow_arrows)}"
+
+    dir_texts = [
+        e for e in msp
+        if e.dxftype() == "TEXT" and e.dxf.text in ("ĐẦU ĐỒ ÁN", "CUỐI ĐỒ ÁN")
+    ]
+    assert len(dir_texts) == 2, f"Expected 2 direction TEXT entities, found {len(dir_texts)}"
+    for dt in dir_texts:
+        assert dt.dxf.color == 3, f"Direction text color must be ACI 3 (green), got {dt.dxf.color}"
+        assert abs(dt.dxf.rotation - 90.0) < 0.1, f"Direction text must be rotated 90 deg, got {dt.dxf.rotation}"
+
+    # Verify PDF text & render high-res PNG + 3-view preview PNG
+    pdoc = pymupdf.open(str(pdf_col))
+    txt = pdoc[0].get_text()
+    pdoc.close()
+    assert "ĐẦU ĐỒ ÁN" in txt and "CUỐI ĐỒ ÁN" in txt, "Direction labels missing from PDF!"
+
+    (OUT_DIR / "test8_breakline_directions_a3.png").write_bytes(
+        render_a3_sheet_png(proj, geom, color_mode="color", dpi=200)
+    )
+    (OUT_DIR / "test8_breakline_directions_a3_ctb.png").write_bytes(
+        render_a3_sheet_png(proj, geom, color_mode="monochrome", dpi=200)
+    )
+    import matplotlib.pyplot as plt
+
+    fig3 = render_three_views_figure(proj, geom, dark_cad=True)
+    fig3.savefig(OUT_DIR / "test8_three_views.png", dpi=130)
+    plt.close(fig3)
+
+    # Verify hide toggle (hien_thi_huong_di = False) cleanly omits breaklines & labels
+    proj_off = proj.model_copy(deep=True)
+    proj_off.info.hien_thi_huong_di = False
+    dxf_off = OUT_DIR / "test8_breakline_off.dxf"
+    export_dxf(proj_off, output_path=dxf_off)
+    doc_off = ezdxf.readfile(str(dxf_off))
+    assert not any(
+        e.dxftype() == "TEXT" and e.dxf.text in ("ĐẦU ĐỒ ÁN", "CUỐI ĐỒ ÁN")
+        for e in doc_off.modelspace()
+    ), "Direction labels should be hidden when hien_thi_huong_di=False!"
+
+    print(
+        "[PASS] Test 8: Plan breaklines (2 zigzag) + yellow SOLID arrows (ACI 2) + 90° green labels (ACI 3: ĐẦU ĐỒ ÁN / CUỐI ĐỒ ÁN) verified!"
+    )
+
+
+def test_9_single_slope_modes_and_kink_validation() -> None:
+    """Test 9: 1 đoạn cống thẳng 1 độ dốc duy nhất — kiểm chứng đủ 3 chế độ nhập (L=30.06m, Z_TL=6.50, Z_HL=6.20) & báo lỗi lệch độ dốc."""
+    from core.validator import validate_project
+
+    # Base project with exact L_total = 30.06 m (L_TL=14.80, L_HL=15.26), Z_TL=6.50, Z_HL=6.20
+    # Mode 1: two_ends (Z_TL & Z_HL)
+    p1 = CulvertProject()
+    p1.info.che_do_chieu_dai = "manual"
+    p1.info.ty_le = 200
+    p1.profile.che_do_tuyen_doc = "two_ends"
+    p1.profile.l_tl = 14.80
+    p1.profile.l_hl = 15.26
+    p1.profile.z_day_tl = 6.50
+    p1.profile.z_day_hl = 6.20
+    p1.profile.z_day_tim = 6.35  # intentionally slightly off straight line; Mode 1 MUST auto-interpolate straight!
+    g1 = compute_geometry(p1)
+    expected_i = (6.50 - 6.20) / 30.06 * 100.0  # 0.99800399...%
+    expected_z0 = 6.50 - (expected_i / 100.0) * 14.80  # 6.352295...m
+    assert abs(g1.l_total - 30.06) < 1e-6
+    assert abs(g1.i_avg_pct - expected_i) < 1e-6
+    assert abs(g1.i1_pct - g1.i_avg_pct) < 1e-9 and abs(g1.i2_pct - g1.i_avg_pct) < 1e-9
+    assert abs(g1.z_day_at_road_cl - expected_z0) < 1e-6
+    assert g1.kink_di_pct == 0.0 and g1.kink_dz_m == 0.0
+    assert not any(m.code == "SLOPE_MISMATCH" for m in validate_project(p1, g1))
+
+    # Mode 2: tl_and_slope (Z_TL=6.50 + i=0.998004%) -> auto Z_HL=6.20 & Z_tim
+    p2 = p1.model_copy(deep=True)
+    p2.profile.che_do_tuyen_doc = "tl_and_slope"
+    p2.profile.z_day_tl = 6.50
+    p2.profile.i_cong_pct = expected_i
+    p2.profile.z_day_hl = 9.99  # ignored; must be overwritten by straight calculation
+    g2 = compute_geometry(p2)
+    assert abs(g2.z_day_hl_eff - 6.20) < 1e-5, f"Mode 2 Z_HL mismatch: {g2.z_day_hl_eff}"
+    assert abs(g2.z_day_at_road_cl - expected_z0) < 1e-5
+    assert abs(g2.i_avg_pct - expected_i) < 1e-5
+
+    # Mode 3: hl_and_slope (Z_HL=6.20 + i=0.998004%) -> auto Z_TL=6.50 & Z_tim
+    p3 = p1.model_copy(deep=True)
+    p3.profile.che_do_tuyen_doc = "hl_and_slope"
+    p3.profile.z_day_hl = 6.20
+    p3.profile.i_cong_pct = expected_i
+    p3.profile.z_day_tl = 1.11  # ignored; must be overwritten by straight calculation
+    g3 = compute_geometry(p3)
+    assert abs(g3.z_day_tl_eff - 6.50) < 1e-5, f"Mode 3 Z_TL mismatch: {g3.z_day_tl_eff}"
+    assert abs(g3.z_day_at_road_cl - expected_z0) < 1e-5
+    assert abs(g3.i_avg_pct - expected_i) < 1e-5
+
+    # Also verify Mode 2 & Mode 3 under AUTO barrel length (exact fixed-point convergence)
+    p2_auto = CulvertProject()
+    p2_auto.profile.che_do_tuyen_doc = "tl_and_slope"
+    p2_auto.profile.z_day_tl = 6.50
+    p2_auto.profile.i_cong_pct = 1.50
+    g2_auto = compute_geometry(p2_auto)
+    assert abs(g2_auto.i_avg_pct - 1.50) < 1e-6
+
+    p3_auto = CulvertProject()
+    p3_auto.profile.che_do_tuyen_doc = "hl_and_slope"
+    p3_auto.profile.z_day_hl = 6.20
+    p3_auto.profile.i_cong_pct = 1.50
+    g3_auto = compute_geometry(p3_auto)
+    assert abs(g3_auto.i_avg_pct - 1.50) < 1e-6
+
+    # Verify kink/mismatch HARD ERROR in three_points mode (|i1 - i2| > 0.01% or |dZ| > 0.005m)
+    p_bad = p1.model_copy(deep=True)
+    p_bad.profile.che_do_tuyen_doc = "three_points"
+    p_bad.profile.z_day_tl = 6.50
+    p_bad.profile.z_day_tim = 6.35  # i1=1.014%, i2=0.983%, |Δi|=0.031% > 0.01%!
+    p_bad.profile.z_day_hl = 6.20
+    g_bad = compute_geometry(p_bad)
+    v_bad = validate_project(p_bad, g_bad)
+    slope_errs = [m for m in v_bad if m.level == "error" and m.code == "SLOPE_MISMATCH"]
+    assert len(slope_errs) == 1, f"Expected hard SLOPE_MISMATCH error, got {v_bad}"
+
+    # Verify DXF & PDF show ONLY ONE single slope `i=1.00%` (no `i1=` or `i2=`!)
+    dxf_out = OUT_DIR / "test9_single_slope.dxf"
+    pdf_out = OUT_DIR / "test9_single_slope_CTB.pdf"
+    export_dxf(p1, geom=g1, output_path=dxf_out)
+    export_pdf(p1, geom=g1, output_path=pdf_out, color_mode="monochrome")
+
+    doc = ezdxf.readfile(str(dxf_out))
+    assert len(doc.audit().errors) == 0
+    dxf_txts = [e.dxf.text for e in doc.modelspace().query("TEXT")]
+    assert any("i=1.00%" in t for t in dxf_txts), f"Missing single slope label i=1.00% in DXF!"
+    assert not any("i1=" in t or "i2=" in t for t in dxf_txts), "Legacy i1=/i2= labels must not appear in DXF!"
+
+    pdoc = pymupdf.open(str(pdf_out))
+    pdf_txt = pdoc[0].get_text()
+    pdoc.close()
+    assert "i=1.00%" in pdf_txt and "i1=" not in pdf_txt and "i2=" not in pdf_txt
+
+    print(
+        f"[PASS] Test 9: All 3 straight-slope modes verified (L=30.06m, Z_TL=6.50, Z_HL=6.20 -> "
+        f"i={g1.i_avg_pct:.3f}%, Z_tim(X=0)={g1.z_day_at_road_cl:+.3f}m) + hard SLOPE_MISMATCH error verified!"
+    )
+
+
 if __name__ == "__main__":
     test_1_standard_box_culvert()
     test_2_titleblock_dimensions_at_1_100()
@@ -438,4 +618,6 @@ if __name__ == "__main__":
     test_5_custom_company_logo_7_staff_and_json_compat()
     test_6_cad_style_profile_conformance()
     test_7_asymmetric_chamfers_and_culvert_shift()
-    print("\nALL 7 ACCEPTANCE TESTS PASSED SUCCESSFULLY!")
+    test_8_plan_breakline_and_directions()
+    test_9_single_slope_modes_and_kink_validation()
+    print("\nALL 9 ACCEPTANCE TESTS PASSED SUCCESSFULLY!")

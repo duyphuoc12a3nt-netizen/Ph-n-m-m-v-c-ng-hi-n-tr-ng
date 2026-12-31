@@ -74,6 +74,8 @@ def _init_state() -> None:
             or "b_le_dat_trai" not in getattr(type(cur.road), "model_fields", {})
             or "vat_tren_ngang" not in getattr(type(cur.section), "model_fields", {})
             or "dx_cong" not in getattr(type(cur.info), "model_fields", {})
+            or "huong_di_dau" not in getattr(type(cur.info), "model_fields", {})
+            or "che_do_tuyen_doc" not in getattr(type(cur.profile), "model_fields", {})
         ):
             try:
                 st.session_state.project = CulvertProject.from_dict(cur.model_dump())
@@ -149,14 +151,16 @@ with col_in:
             "Góc xiên α (độ)", min_value=30.0, max_value=150.0, value=float(proj.info.goc_xien),
             step=5.0, key=f"goc_xien_{ver}",
         )
-        scale_options = [50, 100, 150, 200]
-        scale_idx = scale_options.index(proj.info.ty_le) if proj.info.ty_le in scale_options else 1
-        proj.info.ty_le = c4.selectbox(
-            "Tỷ lệ bản vẽ (1:S)",
-            options=scale_options,
-            index=scale_idx,
-            format_func=lambda s: f"1:{s}",
-            key=f"ty_le_{ver}",
+        proj.info.ty_le = int(
+            c4.number_input(
+                "Tỷ lệ bản vẽ 1:S (tùy chỉnh)",
+                min_value=10,
+                max_value=2000,
+                value=int(proj.info.ty_le),
+                step=5,
+                help="Nhập trực tiếp mẫu số tỷ lệ S mong muốn (VD: 50, 75, 100, 125, 150, 200, 250...).",
+                key=f"ty_le_{ver}",
+            )
         )
 
         mode_label = st.radio(
@@ -170,6 +174,28 @@ with col_in:
             key=f"che_do_dai_{ver}",
         )
         proj.info.che_do_chieu_dai = mode_label
+
+        st.markdown("##### Ghi chú 2 hướng đi trên mặt bằng")
+        proj.info.hien_thi_huong_di = st.checkbox(
+            "Hiển thị đường cắt (breakline) & mũi tên hướng đi",
+            value=bool(getattr(proj.info, "hien_thi_huong_di", True)),
+            key=f"hien_thi_huong_di_{ver}",
+        )
+        hd1, hd2 = st.columns(2)
+        proj.info.huong_di_dau = hd1.text_input(
+            "Hướng 1 (Đầu tuyến / phía dưới mặt bằng)",
+            value=str(getattr(proj.info, "huong_di_dau", "ĐẦU ĐỒ ÁN")),
+            placeholder="VD: ĐẦU ĐỒ ÁN, ĐI ĐÀ NẴNG, KM0+000...",
+            disabled=not proj.info.hien_thi_huong_di,
+            key=f"huong_di_dau_{ver}",
+        )
+        proj.info.huong_di_cuoi = hd2.text_input(
+            "Hướng 2 (Cuối tuyến / phía trên mặt bằng)",
+            value=str(getattr(proj.info, "huong_di_cuoi", "CUỐI ĐỒ ÁN")),
+            placeholder="VD: CUỐI ĐỒ ÁN, ĐI QUẢNG NAM, KM1+500...",
+            disabled=not proj.info.hien_thi_huong_di,
+            key=f"huong_di_cuoi_{ver}",
+        )
 
         st.divider()
 
@@ -524,23 +550,31 @@ with col_in:
                 )
 
     # ------------------------------------------------------------------
-    # TAB 3: Tuyến dọc 3 cao độ đáy
+    # TAB 3: Tuyến dọc (1 đoạn cống thẳng — 1 độ dốc duy nhất)
     # ------------------------------------------------------------------
     with tabs[2]:
-        st.markdown("##### Tuyến dọc đáy cống (3 điểm khống chế)")
-        st.caption("Hỗ trợ mô phỏng chính xác cả hiện trạng cống bị lún võng ở tim đường.")
-        p1, p2, p3 = st.columns(3)
-        proj.profile.z_day_tl = p1.number_input(
-            "Cao độ đáy TL (m)", value=float(proj.profile.z_day_tl), step=0.05, format="%.2f",
-            key=f"z_tl_{ver}",
+        st.markdown("##### Tuyến dọc đáy cống (1 đoạn cống thẳng — 1 độ dốc duy nhất)")
+        st.caption(
+            "Cao độ đáy tại tim nền đường (X = 0) luôn được nội suy tuyến tính thẳng hàng, "
+            "không cho phép gãy khúc 2 độ dốc khác nhau trên cùng một thân cống thẳng."
         )
-        proj.profile.z_day_tim = p2.number_input(
-            "Cao độ đáy Tim (m)", value=float(proj.profile.z_day_tim), step=0.05, format="%.2f",
-            key=f"z_tim_day_{ver}",
-        )
-        proj.profile.z_day_hl = p3.number_input(
-            "Cao độ đáy HL (m)", value=float(proj.profile.z_day_hl), step=0.05, format="%.2f",
-            key=f"z_hl_{ver}",
+
+        td_modes = ["two_ends", "tl_and_slope", "hl_and_slope", "three_points"]
+        cur_td_mode = getattr(proj.profile, "che_do_tuyen_doc", "two_ends")
+        if cur_td_mode not in td_modes:
+            cur_td_mode = "two_ends"
+        td_labels = {
+            "two_ends": "1️⃣ Nhập cao độ 2 đầu (Z_TL & Z_HL) → Tự tính độ dốc i & Z_tim",
+            "tl_and_slope": "2️⃣ Nhập Thượng lưu (Z_TL) + Độ dốc (i %) → Tự tính Z_HL & Z_tim",
+            "hl_and_slope": "3️⃣ Nhập Hạ lưu (Z_HL) + Độ dốc (i %) → Tự tính Z_TL & Z_tim",
+            "three_points": "4️⃣ Kiểm tra nhập tay cả 3 cao độ (Z_TL, Z_tim, Z_HL — báo lỗi nếu lệch độ dốc)",
+        }
+        proj.profile.che_do_tuyen_doc = st.radio(
+            "Chế độ khai báo tuyến dọc đáy cống",
+            options=td_modes,
+            index=td_modes.index(cur_td_mode),
+            format_func=lambda m: td_labels[m],
+            key=f"che_do_tuyen_doc_{ver}",
         )
 
         if proj.info.che_do_chieu_dai == "manual":
@@ -554,7 +588,75 @@ with col_in:
                 step=0.5, format="%.2f", key=f"l_hl_{ver}",
             )
         else:
-            st.caption("Chiều dài L_TL và L_HL đang được tự động giải theo giao điểm bản nắp cống với mái taluy.")
+            st.caption("Chiều dài L_TL và L_HL đang tự động giải theo giao điểm bản nắp cống với mái taluy.")
+
+        # Editable inputs according to selected mode
+        if proj.profile.che_do_tuyen_doc == "two_ends":
+            p1, p2 = st.columns(2)
+            proj.profile.z_day_tl = p1.number_input(
+                "Cao độ đáy Thượng lưu Z_TL (m)", value=float(proj.profile.z_day_tl),
+                step=0.05, format="%.3f", key=f"z_tl_{ver}",
+            )
+            proj.profile.z_day_hl = p2.number_input(
+                "Cao độ đáy Hạ lưu Z_HL (m)", value=float(proj.profile.z_day_hl),
+                step=0.05, format="%.3f", key=f"z_hl_{ver}",
+            )
+        elif proj.profile.che_do_tuyen_doc == "tl_and_slope":
+            p1, p2 = st.columns(2)
+            proj.profile.z_day_tl = p1.number_input(
+                "Cao độ đáy Thượng lưu Z_TL (m)", value=float(proj.profile.z_day_tl),
+                step=0.05, format="%.3f", key=f"z_tl_{ver}",
+            )
+            proj.profile.i_cong_pct = p2.number_input(
+                "Độ dốc dọc đáy cống i (%)", value=float(proj.profile.i_cong_pct),
+                step=0.10, format="%.3f", key=f"i_cong_{ver}",
+            )
+        elif proj.profile.che_do_tuyen_doc == "hl_and_slope":
+            p1, p2 = st.columns(2)
+            proj.profile.z_day_hl = p1.number_input(
+                "Cao độ đáy Hạ lưu Z_HL (m)", value=float(proj.profile.z_day_hl),
+                step=0.05, format="%.3f", key=f"z_hl_{ver}",
+            )
+            proj.profile.i_cong_pct = p2.number_input(
+                "Độ dốc dọc đáy cống i (%)", value=float(proj.profile.i_cong_pct),
+                step=0.10, format="%.3f", key=f"i_cong_{ver}",
+            )
+        else:
+            p1, p2, p3 = st.columns(3)
+            proj.profile.z_day_tl = p1.number_input(
+                "Cao độ đáy TL (m)", value=float(proj.profile.z_day_tl), step=0.05, format="%.3f",
+                key=f"z_tl_{ver}",
+            )
+            proj.profile.z_day_tim = p2.number_input(
+                "Cao độ đáy Tim cống (m)", value=float(proj.profile.z_day_tim), step=0.05, format="%.3f",
+                key=f"z_tim_day_{ver}",
+            )
+            proj.profile.z_day_hl = p3.number_input(
+                "Cao độ đáy HL (m)", value=float(proj.profile.z_day_hl), step=0.05, format="%.3f",
+                key=f"z_hl_{ver}",
+            )
+
+        # Solve immediately to display synchronized auto-computed read-only values
+        geom_td = compute_geometry(proj)
+        if proj.profile.che_do_tuyen_doc != "three_points":
+            proj.profile.z_day_tl = round(geom_td.z_day_tl_eff, 4)
+            proj.profile.z_day_tim = round(geom_td.z_day_mid_eff, 4)
+            proj.profile.z_day_hl = round(geom_td.z_day_hl_eff, 4)
+            proj.profile.i_cong_pct = round(geom_td.i_avg_pct, 4)
+
+        st.markdown("###### Kết quả tuyến dọc đồng bộ (tự tính khớp 1 đường thẳng)")
+        ro1, ro2, ro3, ro4 = st.columns(4)
+        ro1.text_input("Z_TL (m)", value=f"{geom_td.z_day_tl_eff:+.3f}", disabled=True, key=f"ro_ztl_{ver}")
+        ro2.text_input("Z_tim đường (X=0)", value=f"{geom_td.z_day_at_road_cl:+.3f}", disabled=True, key=f"ro_ztim_{ver}")
+        ro3.text_input("Z_HL (m)", value=f"{geom_td.z_day_hl_eff:+.3f}", disabled=True, key=f"ro_zhl_{ver}")
+        ro4.text_input("Độ dốc i (%)", value=f"{geom_td.i_avg_pct:.3f} %", disabled=True, key=f"ro_i_{ver}")
+
+        if geom_td.kink_di_pct > 0.01 or geom_td.kink_dz_m > 0.005:
+            st.error(
+                f"⛔ LỖI LỆCH ĐỘ DỐC: i1 = {geom_td.i1_pct:.2f}% ≠ i2 = {geom_td.i2_pct:.2f}% "
+                f"(|Δi| = {geom_td.kink_di_pct:.3f}% > 0.01%, ΔZ = {geom_td.kink_dz_m:.3f} m > 0.005 m). "
+                "Vui lòng sửa lại Z_tim cho khớp đường thẳng hoặc chọn chế độ 1–3 để tự động nội suy!"
+            )
 
     # ------------------------------------------------------------------
     # TAB 4: Tiết diện thân cống
@@ -985,7 +1087,7 @@ with col_prev:
     k_cols = st.columns(4)
     k_data = [
         ("Chiều dài thân L", f"{geom.l_total:.2f} m"),
-        ("Độ dốc trung bình", f"{geom.i_avg_pct:.2f} %"),
+        ("Độ dốc đáy cống i", f"{geom.i_avg_pct:.2f} %"),
         ("Đất đắp tại tim", f"{geom.h_dap_tim:.2f} m"),
         ("Tỷ lệ bản vẽ", f"1:{proj.info.ty_le} (ĐX 1:{geom.layout.recommended_scale})"),
     ]
@@ -1105,25 +1207,48 @@ with col_prev:
             width="stretch",
         )
 
-    # Direct single-culvert export buttons
+    # Direct single-culvert export buttons (BLOCKED when any hard error exists, e.g. SLOPE_MISMATCH!)
+    blocking_errors = [m for m in validations if m.level == "error"]
     exp1, exp2 = st.columns(2)
     safe_tag = proj.info.ky_hieu.replace(" ", "_").replace("/", "-")
-    dxf_bytes = export_dxf(proj, geom=geom)
-    pdf_bytes = export_pdf(proj, geom=geom, color_mode=pdf_color_mode)
+    if blocking_errors:
+        st.error(
+            "🚫 **Đã chặn xuất file DXF / PDF** do còn lỗi hình học/độ dốc nghiêm trọng bên trên. "
+            "Vui lòng sửa lại cao độ cho khớp hoặc chuyển sang chế độ tính độ dốc tự động (Tab 3)."
+        )
+        exp1.download_button(
+            label="🔒 Xuất bản vẽ AutoCAD (.dxf) — Đang bị chặn",
+            data=b"",
+            file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}.dxf",
+            mime="application/dxf",
+            disabled=True,
+            width="stretch",
+        )
+        exp2.download_button(
+            label="🔒 Xuất bản vẽ PDF A3 — Đang bị chặn",
+            data=b"",
+            file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}_A3.pdf",
+            mime="application/pdf",
+            disabled=True,
+            width="stretch",
+        )
+    else:
+        dxf_bytes = export_dxf(proj, geom=geom)
+        pdf_bytes = export_pdf(proj, geom=geom, color_mode=pdf_color_mode)
 
-    exp1.download_button(
-        label="⬇️ Xuất bản vẽ AutoCAD (.dxf)",
-        data=dxf_bytes,
-        file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}.dxf",
-        mime="application/dxf",
-        type="primary",
-        width="stretch",
-    )
-    exp2.download_button(
-        label=f"⬇️ Xuất bản vẽ PDF A3 ({'CTB Đen trắng' if pdf_color_mode == 'monochrome' else 'Màu CAD'})",
-        data=pdf_bytes,
-        file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}_A3.pdf",
-        mime="application/pdf",
-        type="primary",
-        width="stretch",
-    )
+        exp1.download_button(
+            label="⬇️ Xuất bản vẽ AutoCAD (.dxf)",
+            data=dxf_bytes,
+            file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}.dxf",
+            mime="application/dxf",
+            type="primary",
+            width="stretch",
+        )
+        exp2.download_button(
+            label=f"⬇️ Xuất bản vẽ PDF A3 ({'CTB Đen trắng' if pdf_color_mode == 'monochrome' else 'Màu CAD'})",
+            data=pdf_bytes,
+            file_name=f"CulvertCAD_{safe_tag}_{proj.titleblock.so_ban_ve}_A3.pdf",
+            mime="application/pdf",
+            type="primary",
+            width="stretch",
+        )
