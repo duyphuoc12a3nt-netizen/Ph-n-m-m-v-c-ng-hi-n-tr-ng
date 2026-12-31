@@ -6,6 +6,7 @@ Run with:
 
 from __future__ import annotations
 
+import base64
 import copy
 import json
 from pathlib import Path
@@ -13,6 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
+from PIL import Image
 
 from core.batch_excel import create_sample_excel_bytes, load_projects_from_excel
 from core.cross_section_importer import (
@@ -35,9 +37,13 @@ from core.preview import render_a3_sheet_png, render_three_views_figure
 from core.titleblock_spec import find_arial_fonts, resolve_template_path
 from core.validator import validate_project
 
+_APP_LOGO_PNG = Path(__file__).resolve().parent / "assets" / "logo_cong_hop.png"
+_APP_LOGO_SVG = Path(__file__).resolve().parent / "assets" / "logo_cong_hop.svg"
+_PAGE_ICON = Image.open(_APP_LOGO_PNG) if _APP_LOGO_PNG.is_file() else "🧱"
+
 st.set_page_config(
-    page_title="CulvertCAD Pro — Vẽ Cống Hiện Trạng",
-    page_icon="📐",
+    page_title="CulvertCAD Pro — Vẽ Cống Hiện Trạng | TranDuyPhuoc",
+    page_icon=_PAGE_ICON,
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -46,7 +52,7 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    .block-container { padding-top: 1.1rem; padding-bottom: 1.2rem; max-width: 100%; }
+    .block-container { padding-top: 1.0rem; padding-bottom: 1.4rem; max-width: 100%; }
     div[data-testid="stTabs"] button { font-size: 0.84rem; padding: 0.35rem 0.65rem; }
     .metric-card {
         background: #F4F7FB;
@@ -57,6 +63,43 @@ st.markdown(
     }
     .metric-label { font-size: 0.74rem; color: #54657A; margin-bottom: 0.1rem; }
     .metric-value { font-size: 1.02rem; font-weight: 700; color: #0F2744; }
+    .app-brand-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 0.35rem;
+    }
+    .app-brand-title {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: #0F2744;
+        line-height: 1.2;
+        margin: 0;
+    }
+    .app-brand-sub {
+        font-size: 0.82rem;
+        color: #475569;
+        margin-top: 2px;
+    }
+    .author-badge {
+        display: inline-block;
+        background: #E0F2FE;
+        color: #0369A1;
+        border: 1px solid #7DD3FC;
+        border-radius: 999px;
+        padding: 2px 10px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-left: 6px;
+    }
+    .app-footer {
+        margin-top: 1.6rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #E2E8F0;
+        text-align: center;
+        font-size: 0.82rem;
+        color: #64748B;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -113,10 +156,34 @@ ver: int = st.session_state.config_version
 logo_ver: int = st.session_state.logo_uploader_ver
 shift_ver: int = st.session_state.shift_ver
 
-# Header bar
-hdr_left, hdr_right = st.columns([2.2, 1.0])
+# Header bar with Box Culvert logo & TranDuyPhuoc author credit
+hdr_left, hdr_right = st.columns([2.35, 1.0])
 with hdr_left:
-    st.markdown("## 📐 CulvertCAD Pro — Vẽ Cống Hiện Trạng (AutoCAD DXF + PDF A3)")
+    _logo_html = ""
+    if _APP_LOGO_PNG.is_file():
+        _b64_logo = base64.b64encode(_APP_LOGO_PNG.read_bytes()).decode("ascii")
+        _logo_html = (
+            f'<img src="data:image/png;base64,{_b64_logo}" '
+            'alt="Logo Cống Hộp" width="46" height="46" '
+            'style="border-radius:10px; box-shadow:0 2px 6px rgba(15,39,68,0.18); flex-shrink:0;" />'
+        )
+    st.markdown(
+        f"""
+        <div class="app-brand-bar">
+            {_logo_html}
+            <div>
+                <div class="app-brand-title">
+                    CulvertCAD Pro — Vẽ Cống Hiện Trạng (AutoCAD DXF + PDF A3)
+                </div>
+                <div class="app-brand-sub">
+                    Phần mềm thiết kế &amp; lập hồ sơ cống hộp hiện trạng
+                    <span class="author-badge">✍️ Phần mềm được viết bởi TranDuyPhuoc</span>
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 with hdr_right:
     tpl_ok = resolve_template_path() is not None
     reg_font, bold_font = find_arial_fonts()
@@ -1329,3 +1396,12 @@ with col_prev:
             type="primary",
             width="stretch",
         )
+
+# Footer credit
+st.markdown(
+    '<div class="app-footer">'
+    '<strong>CulvertCAD Pro</strong> — Phần mềm Vẽ Cống Hộp Hiện Trạng (AutoCAD DXF + PDF A3) '
+    '&nbsp;|&nbsp; Phần mềm được viết bởi <strong>TranDuyPhuoc</strong>'
+    '</div>',
+    unsafe_allow_html=True,
+)
