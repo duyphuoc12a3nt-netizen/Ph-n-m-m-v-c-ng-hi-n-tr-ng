@@ -159,12 +159,26 @@ def validate_project(
         )
 
     # Extra check: chamfer size
-    if sec.vat_nach > min(sec.b0, sec.h0) * 0.35:
+    if (
+        max(sec.vat_tren_ngang, sec.vat_duoi_ngang) > sec.b0 * 0.45
+        or max(sec.vat_tren_dung, sec.vat_duoi_dung) > sec.h0 * 0.45
+    ):
         msgs.append(
             ValidationMessage(
                 level="info",
                 code="CHAMFER_CLAMPED",
-                message="Kích thước vát nách lớn so với khẩu độ, tự động giới hạn khi vẽ.",
+                message="Kích thước vát nách vượt quá 45% khẩu độ/chiều cao lòng cống, đã tự động giới hạn khi vẽ.",
+            )
+        )
+
+    # Extra info when culvert is shifted off road centerline
+    if abs(geom.dx_cong) >= 0.05:
+        side_txt = "sang Trái (Thượng lưu)" if geom.dx_cong < 0 else "sang Phải (Hạ lưu)"
+        msgs.append(
+            ValidationMessage(
+                level="info",
+                code="CULVERT_SHIFTED",
+                message=f"Toàn bộ cống đang dịch {side_txt} {abs(geom.dx_cong):.2f} m so với tim đường (X = 0).",
             )
         )
 

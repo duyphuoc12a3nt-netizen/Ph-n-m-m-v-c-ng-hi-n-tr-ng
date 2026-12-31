@@ -107,8 +107,10 @@ def render_three_views_figure(
         _draw_poly(ax_long, lg.bedding_barrel, c_bed, facecolor=c_bed, alpha=0.28, lw=0.9, zorder=3)
     _draw_poly(ax_long, lg.roof_slab, c_conc, facecolor=c_conc_fill, lw=1.6, hatch="///", zorder=5)
     _draw_poly(ax_long, lg.base_slab, c_conc, facecolor=c_conc_fill, lw=1.6, hatch="///", zorder=5)
-    ax_long.plot([-geom.l_tl, -geom.l_tl], [project.profile.z_day_tl, project.profile.z_day_tl + project.section.h0], color=c_conc, lw=1.4, zorder=5)
-    ax_long.plot([geom.l_hl, geom.l_hl], [project.profile.z_day_hl, project.profile.z_day_hl + project.section.h0], color=c_conc, lw=1.4, zorder=5)
+    ax_long.plot([geom.x_barrel_tl, geom.x_barrel_tl], [project.profile.z_day_tl, project.profile.z_day_tl + project.section.h0], color=c_conc, lw=1.4, zorder=5)
+    ax_long.plot([geom.x_barrel_hl, geom.x_barrel_hl], [project.profile.z_day_hl, project.profile.z_day_hl + project.section.h0], color=c_conc, lw=1.4, zorder=5)
+    if abs(geom.dx_cong) >= 0.05:
+        ax_long.axvline(geom.x_barrel_mid, color=c_conc, ls=":", lw=1.0, alpha=0.85, zorder=3)
 
     for hp in lg.headwall_tl_polys + lg.headwall_hl_polys:
         _draw_poly(ax_long, hp, c_hw, facecolor=c_hw, alpha=0.35, lw=1.4, zorder=6)
@@ -130,9 +132,9 @@ def render_three_views_figure(
     # Elevation labels
     for x_e, z_e, ha in [
         (0.0, project.road.z_tim, "left"),
-        (-geom.l_tl, project.profile.z_day_tl, "right"),
-        (0.0, project.profile.z_day_tim, "center"),
-        (geom.l_hl, project.profile.z_day_hl, "left"),
+        (geom.x_barrel_tl, project.profile.z_day_tl, "right"),
+        (geom.x_barrel_mid, project.profile.z_day_tim, "center"),
+        (geom.x_barrel_hl, project.profile.z_day_hl, "left"),
     ]:
         ax_long.plot(x_e, z_e, marker="v", markersize=4.5, color=c_elev, zorder=8)
         ax_long.text(
@@ -184,6 +186,8 @@ def render_three_views_figure(
     for ww in pg.wingwall_polys:
         _draw_poly(ax_plan, ww, c_hw, facecolor=c_hw, alpha=0.35, lw=1.3, zorder=6)
 
+    if abs(geom.dx_cong) >= 0.05:
+        ax_plan.axvline(geom.x_barrel_mid, color=c_conc, ls=":", lw=1.0, alpha=0.85, zorder=3)
     ax_plan.annotate(
         "", xy=(pg.x_min + 3.4, 0.0), xytext=(pg.x_min + 0.6, 0.0),
         arrowprops=dict(arrowstyle="->", color=c_elev, lw=1.5),
@@ -234,12 +238,13 @@ def render_three_views_figure(
     ax_info.axis("off")
     tb = project.titleblock
     comp_short = tb.company_name if len(tb.company_name) <= 36 else tb.company_name[:34] + "…"
+    dx_str = "0.00 m (đúng tim)" if abs(geom.dx_cong) < 0.01 else f"{geom.dx_cong:+.2f} m ({'Trái' if geom.dx_cong < 0 else 'Phải'})"
     lines = [
         ("THÔNG SỐ TÍNH TOÁN NHANH", True, c_conc),
         (f"• Lý trình: {project.info.ly_trinh} ({project.info.ky_hieu})", False, fg),
-        (f"• Khẩu độ: {sec.so_cua} × ({sec.b0:g} × {sec.h0:g}) m", False, fg),
+        (f"• Khẩu độ: {sec.so_cua} × ({sec.b0:g} × {sec.h0:g}) m | Vát: {sec.chamfer_label()}", False, fg),
         (f"• Phủ bì: B = {sec.total_outer_width:.2f} m | H = {sec.total_outer_height:.2f} m", False, fg),
-        (f"• Chiều dài thân: L = {geom.l_total:.2f} m ({geom.l_tl:.2f}+{geom.l_hl:.2f})", False, fg),
+        (f"• Chiều dài thân: L = {geom.l_total:.2f} m | Lệch tim: {dx_str}", False, fg),
         (f"• Độ dốc đáy: i_tb = {geom.i_avg_pct:.2f}% (i1={geom.i1_pct:.2f}%, i2={geom.i2_pct:.2f}%)", False, fg),
         (f"• Đất đắp tại tim: h_đắp = {geom.h_dap_tim:.2f} m", False, fg),
         (f"• Tỷ lệ đề xuất A3: 1:{geom.layout.recommended_scale}", False, c_road),

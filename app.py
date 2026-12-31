@@ -8,12 +8,20 @@ from __future__ import annotations
 
 import copy
 import json
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
 from core.batch_excel import create_sample_excel_bytes, load_projects_from_excel
+from core.cross_section_importer import (
+    DwgConversionUnavailableError,
+    apply_cross_section_to_project,
+    import_cross_section,
+    list_dxf_layers,
+    render_cross_section_overlay_figure,
+)
 from core.dxf_exporter import export_batch_dxf, export_dxf
 from core.geometry import compute_geometry
 from core.logo_utils import (
@@ -62,12 +70,25 @@ def _init_state() -> None:
         st.session_state.config_version = 0
     if "logo_uploader_ver" not in st.session_state:
         st.session_state.logo_uploader_ver = 0
+    if "shift_ver" not in st.session_state:
+        st.session_state.shift_ver = 0
+    if "xs_raw_bytes" not in st.session_state:
+        st.session_state.xs_raw_bytes = None
+    if "xs_filename" not in st.session_state:
+        st.session_state.xs_filename = ""
+    if "xs_preview" not in st.session_state:
+        st.session_state.xs_preview = None
+    if "xs_backup_project" not in st.session_state:
+        st.session_state.xs_backup_project = None
+    if "xs_sync_notes" not in st.session_state:
+        st.session_state.xs_sync_notes = []
 
 
 _init_state()
 proj: CulvertProject = st.session_state.project
 ver: int = st.session_state.config_version
 logo_ver: int = st.session_state.logo_uploader_ver
+shift_ver: int = st.session_state.shift_ver
 
 # Header bar
 hdr_left, hdr_right = st.columns([2.2, 1.0])
@@ -247,9 +268,159 @@ with col_in:
         )
 
     # ------------------------------------------------------------------
-    # TAB 2: Nền đường & Taluy
+    # TAB 2: Nền đường & Taluy (+ Import trắc ngang CAD DXF/DWG)
     # ------------------------------------------------------------------
     with tabs[1]:
+        # Khu vực Import trắc ngang CAD (.dxf / .dwg)
+        with st.expander("📥 Import trắc ngang CAD (.dxf / .dwg) — Tự động đồng bộ Nền đường & ĐTN", expanded=True):
+            up_xs = st.file_uploader(
+                "Tải tệp bản vẽ trắc ngang (.dxf hoặc .dwg)",
+                type=["dxf", "dwg"],
+                key="xs_file_uploader",
+            )
+            sample_xs_path = Path(__file__).resolve().parent / "trac ngang chuan.dxf"
+            xs_btn_row1, xs_btn_row2 = st.columns([1.3, 1.0])
+            if up_xs is not None:
+                st.session_state.xs_raw_bytes = up_xs.getvalue()
+                st.session_state.xs_filename = up_xs.name
+            if sample_xs_path.is_file():
+                if xs_btn_row2.button("📂 Nạp mẫu `trac ngang chuan.dxf`", width="stretch", key="xs_load_sample"):
+                    st.session_state.xs_raw_bytes = sample_xs_path.read_bytes()
+                    st.session_state.xs_filename = sample_xs_path.name
+                    try:
+                        st.session_state.xs_preview = import_cross_section(
+                            st.session_state.xs_raw_bytes,
+                            filename=st.session_state.xs_filename,
+                        )
+                    except Exception as exc:
+                        st.error(f"Lỗi đọc trắc ngang mẫu: {exc}")
+
+            # Optional manual layer & unit overrides when file differs from standard
+            xs_overrides: dict[str, str] = {}
+            xs_unit_mode = "auto"
+            xs_dedup_tol = 0.05
+            if st.session_state.xs_raw_bytes is not None:
+                with st.expander(f"⚙️ Tùy chọn Layer & Đơn vị ({st.session_state.xs_filename})", expanded=False):
+                    u_col1, u_col2 = st.columns(2)
+                    xs_unit_mode = u_col1.selectbox(
+                        "Đơn vị bản vẽ trắc ngang",
+                        options=["auto", "m", "cm", "mm"],
+                        format_func=lambda u: {"auto": "Tự động nhận diện", "m": "Mét (m)", "cm": "Centimet (cm)", "mm": "Milimet (mm)"}[u],
+                        key="xs_unit_sel",
+                    )
+                    xs_dedup_tol = u_col2.number_input(
+                        "Ngưỡng lọc trùng điểm ĐTN (m)",
+                        min_value=0.0, max_value=0.50, value=0.05, step=0.01, format="%.2f",
+                        key="xs_dedup_tol",
+                    )
+                    try:
+                        avail_lyrs = list_dxf_layers(
+                            st.session_state.xs_raw_bytes, filename=st.session_state.xs_filename
+                        )
+                    except DwgConversionUnavailableError as exc:
+                        st.warning(str(exc))
+                        avail_lyrs = []
+                    except Exception:
+                        avail_lyrs = []
+
+                    if avail_lyrs:
+                        opts = ["(Tự động)"] + avail_lyrs
+                        ov_roles = [
+                            ("natural_ground", "Layer ĐTN (Mặt đất tự nhiên)"),
+                            ("centerline", "Layer Tim tuyến"),
+                            ("pavement_left", "Layer Mặt đường Trái"),
+                            ("pavement_right", "Layer Mặt đường Phải"),
+                            ("paved_shoulder_left", "Layer Lề gia cố / Rãnh đan Trái"),
+                            ("paved_shoulder_right", "Layer Lề gia cố / Rãnh đan Phải"),
+                            ("outer_shoulder_left", "Layer Vỉa hè / Lề ngoài Trái"),
+                            ("outer_shoulder_right", "Layer Vỉa hè / Lề ngoài Phải"),
+                            ("slope_left", "Layer Mái taluy Trái"),
+                            ("slope_right", "Layer Mái taluy Phải"),
+                        ]
+                        for r_i in range(0, len(ov_roles), 2):
+                            oc1, oc2 = st.columns(2)
+                            k1, lbl1 = ov_roles[r_i]
+                            xs_overrides[k1] = oc1.selectbox(lbl1, options=opts, key=f"xs_ov_{k1}")
+                            if r_i + 1 < len(ov_roles):
+                                k2, lbl2 = ov_roles[r_i + 1]
+                                xs_overrides[k2] = oc2.selectbox(lbl2, options=opts, key=f"xs_ov_{k2}")
+
+                if xs_btn_row1.button("🔍 Đọc & xem trước trắc ngang", type="primary", width="stretch", key="xs_parse_btn"):
+                    try:
+                        st.session_state.xs_preview = import_cross_section(
+                            st.session_state.xs_raw_bytes,
+                            filename=st.session_state.xs_filename,
+                            layer_overrides=xs_overrides,
+                            unit_mode=xs_unit_mode,
+                            dedup_tol_m=float(xs_dedup_tol),
+                        )
+                    except DwgConversionUnavailableError as exc:
+                        st.warning(str(exc))
+                        st.session_state.xs_preview = None
+                    except Exception as exc:
+                        st.error(f"Không thể bóc tách tệp trắc ngang: {exc}")
+                        st.session_state.xs_preview = None
+
+            # Show preview overlay + extracted table + Apply / Restore controls
+            xs_imp = st.session_state.xs_preview
+            if xs_imp is not None:
+                for w_msg in xs_imp.warnings:
+                    st.warning(f"⚠️ {w_msg}")
+
+                fig_xs = render_cross_section_overlay_figure(xs_imp)
+                st.pyplot(fig_xs, width="stretch")
+                plt.close(fig_xs)
+
+                df_xs_sum = pd.DataFrame(xs_imp.summary_rows(), columns=["Thông số bóc tách", "Giá trị"])
+                st.dataframe(df_xs_sum, hide_index=True, width="stretch", height=250)
+
+                opt_sync1, opt_sync2 = st.columns(2)
+                sync_station = opt_sync1.checkbox(
+                    "Đồng bộ Lý trình (nếu có)", value=True, key="xs_sync_station"
+                )
+                auto_adj_z = opt_sync2.checkbox(
+                    "Tự chỉnh đáy cống nếu lệch cao độ lớn", value=True, key="xs_auto_adj_z"
+                )
+
+                act1, act2 = st.columns(2)
+                if act1.button("✅ Áp dụng & Đồng bộ toàn bộ", type="primary", width="stretch", key="xs_apply_btn"):
+                    if st.session_state.xs_backup_project is None:
+                        st.session_state.xs_backup_project = copy.deepcopy(proj)
+                    notes = apply_cross_section_to_project(
+                        proj,
+                        xs_imp,
+                        sync_station=sync_station,
+                        auto_adjust_culvert_if_invalid=auto_adj_z,
+                    )
+                    st.session_state.xs_sync_notes = notes
+                    st.session_state.config_version += 1
+                    st.toast("Đã áp dụng & đồng bộ trắc ngang sang toàn bộ các Tab!", icon="✅")
+                    st.rerun()
+
+                if act2.button(
+                    "↩️ Khôi phục nhập tay",
+                    width="stretch",
+                    disabled=st.session_state.xs_backup_project is None,
+                    key="xs_restore_btn",
+                ):
+                    st.session_state.project = copy.deepcopy(st.session_state.xs_backup_project)
+                    st.session_state.xs_backup_project = None
+                    st.session_state.xs_sync_notes = []
+                    st.session_state.config_version += 1
+                    st.toast("Đã khôi phục lại số liệu nhập tay trước khi Import!", icon="↩️")
+                    st.rerun()
+
+            elif st.session_state.xs_backup_project is not None:
+                if st.button("↩️ Khôi phục nhập tay trước khi Import", width="stretch", key="xs_restore_only"):
+                    st.session_state.project = copy.deepcopy(st.session_state.xs_backup_project)
+                    st.session_state.xs_backup_project = None
+                    st.session_state.xs_sync_notes = []
+                    st.session_state.config_version += 1
+                    st.rerun()
+
+            if st.session_state.xs_sync_notes:
+                st.success(" • ".join(st.session_state.xs_sync_notes))
+
         st.markdown("##### Mặt cắt ngang nền đường & Mái taluy")
         proj.road.doi_xung = st.checkbox(
             "Nền đường đối xứng (Trái = Phải)", value=proj.road.doi_xung, key=f"road_sym_{ver}"
@@ -267,12 +438,23 @@ with col_in:
                 step=0.25, format="%.2f", key=f"b_trai_{ver}",
             )
             proj.road.b_mat_trai = st.number_input(
-                "Phần xe chạy trái (m)", min_value=0.0, value=float(proj.road.b_mat_trai),
+                "Phần xe chạy trái B_mặt,T (m)", min_value=0.0, value=float(proj.road.b_mat_trai),
                 step=0.25, format="%.2f", key=f"b_mat_t_{ver}",
             )
             proj.road.b_le_giaco_trai = st.number_input(
-                "Lề gia cố trái (m)", min_value=0.0, value=float(proj.road.b_le_giaco_trai),
-                step=0.25, format="%.2f", key=f"b_le_t_{ver}",
+                "Lề gia cố / Rãnh đan trái (m)", min_value=0.0, value=float(proj.road.b_le_giaco_trai),
+                step=0.10, format="%.2f", key=f"b_le_t_{ver}",
+            )
+            proj.road.b_le_dat_trai = st.number_input(
+                "Lề đất / Vỉa hè trái (m)", min_value=0.0, value=float(proj.road.b_le_dat_trai),
+                step=0.25, format="%.2f", key=f"b_ledat_t_{ver}",
+            )
+            il1, il2 = st.columns(2)
+            proj.road.i_mat_trai_pct = il1.number_input(
+                "i_mặt,T (%)", value=float(proj.road.i_mat_trai_pct), step=0.5, format="%.2f", key=f"imat_t_{ver}"
+            )
+            proj.road.i_le_trai_pct = il2.number_input(
+                "i_lề,T (%)", value=float(proj.road.i_le_trai_pct), step=0.5, format="%.2f", key=f"ile_t_{ver}"
             )
             proj.road.z_vai_trai = st.number_input(
                 "Cao độ vai trái Z_vai,T (m)", value=float(proj.road.z_vai_trai),
@@ -289,6 +471,9 @@ with col_in:
                 proj.road.b_phai = proj.road.b_trai
                 proj.road.b_mat_phai = proj.road.b_mat_trai
                 proj.road.b_le_giaco_phai = proj.road.b_le_giaco_trai
+                proj.road.b_le_dat_phai = proj.road.b_le_dat_trai
+                proj.road.i_mat_phai_pct = proj.road.i_mat_trai_pct
+                proj.road.i_le_phai_pct = proj.road.i_le_trai_pct
                 proj.road.z_vai_phai = proj.road.z_vai_trai
                 proj.road.m_taluy_phai = proj.road.m_taluy_trai
                 st.info("Đang lấy đối xứng bằng số liệu phía Trái.")
@@ -298,12 +483,23 @@ with col_in:
                     step=0.25, format="%.2f", key=f"b_phai_{ver}",
                 )
                 proj.road.b_mat_phai = st.number_input(
-                    "Phần xe chạy phải (m)", min_value=0.0, value=float(proj.road.b_mat_phai),
+                    "Phần xe chạy phải B_mặt,P (m)", min_value=0.0, value=float(proj.road.b_mat_phai),
                     step=0.25, format="%.2f", key=f"b_mat_p_{ver}",
                 )
                 proj.road.b_le_giaco_phai = st.number_input(
-                    "Lề gia cố phải (m)", min_value=0.0, value=float(proj.road.b_le_giaco_phai),
-                    step=0.25, format="%.2f", key=f"b_le_p_{ver}",
+                    "Lề gia cố / Rãnh đan phải (m)", min_value=0.0, value=float(proj.road.b_le_giaco_phai),
+                    step=0.10, format="%.2f", key=f"b_le_p_{ver}",
+                )
+                proj.road.b_le_dat_phai = st.number_input(
+                    "Lề đất / Vỉa hè phải (m)", min_value=0.0, value=float(proj.road.b_le_dat_phai),
+                    step=0.25, format="%.2f", key=f"b_ledat_p_{ver}",
+                )
+                ir1, ir2 = st.columns(2)
+                proj.road.i_mat_phai_pct = ir1.number_input(
+                    "i_mặt,P (%)", value=float(proj.road.i_mat_phai_pct), step=0.5, format="%.2f", key=f"imat_p_{ver}"
+                )
+                proj.road.i_le_phai_pct = ir2.number_input(
+                    "i_lề,P (%)", value=float(proj.road.i_le_phai_pct), step=0.5, format="%.2f", key=f"ile_p_{ver}"
                 )
                 proj.road.z_vai_phai = st.number_input(
                     "Cao độ vai phải Z_vai,P (m)", value=float(proj.road.z_vai_phai),
@@ -374,20 +570,87 @@ with col_in:
             "Vách ngoài t_w (m)", min_value=0.10, value=float(proj.section.t_vach_ngoai), step=0.05, format="%.2f", key=f"t_w_{ver}"
         )
 
-        s7, s8, s9 = st.columns(3)
+        s7, s8 = st.columns(2)
         proj.section.t_vach_giua = s7.number_input(
             "Vách giữa t_wm (m)", min_value=0.10, value=float(proj.section.t_vach_giua), step=0.05, format="%.2f", key=f"t_wm_{ver}"
         )
-        proj.section.vat_nach = s8.number_input(
-            "Vát nách c (m)", min_value=0.0, value=float(proj.section.vat_nach), step=0.05, format="%.2f", key=f"vat_{ver}"
-        )
-        proj.section.t_dem_than = s9.number_input(
+        proj.section.t_dem_than = s8.number_input(
             "Lớp đệm móng (m)", min_value=0.0, value=float(proj.section.t_dem_than), step=0.05, format="%.2f", key=f"t_dem_{ver}"
         )
 
+        st.divider()
+        st.markdown("##### Khai báo kích thước vát cống (Vát nách lòng cống)")
+        # Quick preset buttons for common culvert chamfers
+        p_cols = st.columns(5)
+        presets = [
+            ("Không vát", 0.0, 0.0),
+            ("15×15 cm", 0.15, 0.15),
+            ("20×20 cm", 0.20, 0.20),
+            ("30×30 cm", 0.30, 0.30),
+            ("30×20 cm", 0.30, 0.20),
+        ]
+        for p_col, (p_lbl, px, py) in zip(p_cols, presets):
+            if p_col.button(p_lbl, width="stretch", key=f"vat_pre_{p_lbl}_{ver}"):
+                proj.section.vat_tren_ngang = px
+                proj.section.vat_tren_dung = py
+                proj.section.vat_duoi_ngang = px
+                proj.section.vat_duoi_dung = py
+                proj.section.vat_nach = px
+                st.session_state.config_version += 1
+                st.rerun()
+
+        proj.section.vat_doi_xung = st.checkbox(
+            "Vát nách đối xứng (Góc trên = Góc dưới)",
+            value=proj.section.vat_doi_xung,
+            key=f"vat_sym_{ver}",
+        )
+        vt1, vt2 = st.columns(2)
+        proj.section.vat_tren_ngang = vt1.number_input(
+            "Vát góc trên — Ngang c_t,x (m)",
+            min_value=0.0,
+            max_value=float(proj.section.b0 * 0.45),
+            value=min(float(proj.section.vat_tren_ngang), float(proj.section.b0 * 0.45)),
+            step=0.05,
+            format="%.2f",
+            key=f"vat_tx_{ver}",
+        )
+        proj.section.vat_tren_dung = vt2.number_input(
+            "Vát góc trên — Đứng c_t,y (m)",
+            min_value=0.0,
+            max_value=float(proj.section.h0 * 0.45),
+            value=min(float(proj.section.vat_tren_dung), float(proj.section.h0 * 0.45)),
+            step=0.05,
+            format="%.2f",
+            key=f"vat_ty_{ver}",
+        )
+        if proj.section.vat_doi_xung:
+            proj.section.vat_duoi_ngang = proj.section.vat_tren_ngang
+            proj.section.vat_duoi_dung = proj.section.vat_tren_dung
+        else:
+            vd1, vd2 = st.columns(2)
+            proj.section.vat_duoi_ngang = vd1.number_input(
+                "Vát góc dưới — Ngang c_d,x (m)",
+                min_value=0.0,
+                max_value=float(proj.section.b0 * 0.45),
+                value=min(float(proj.section.vat_duoi_ngang), float(proj.section.b0 * 0.45)),
+                step=0.05,
+                format="%.2f",
+                key=f"vat_dx_{ver}",
+            )
+            proj.section.vat_duoi_dung = vd2.number_input(
+                "Vát góc dưới — Đứng c_d,y (m)",
+                min_value=0.0,
+                max_value=float(proj.section.h0 * 0.45),
+                value=min(float(proj.section.vat_duoi_dung), float(proj.section.h0 * 0.45)),
+                step=0.05,
+                format="%.2f",
+                key=f"vat_dy_{ver}",
+            )
+        proj.section.vat_nach = proj.section.vat_tren_ngang
+
         st.info(
-            f"Kích thước phủ bì thân cống: **B_tổng = {proj.section.total_outer_width:.2f} m** × "
-            f"**H_tổng = {proj.section.total_outer_height:.2f} m**"
+            f"Phủ bì thân cống: **B_tổng = {proj.section.total_outer_width:.2f} m** × "
+            f"**H_tổng = {proj.section.total_outer_height:.2f} m**  |  Vát nách: **{proj.section.chamfer_label()}**"
         )
 
     # ------------------------------------------------------------------
@@ -739,6 +1002,72 @@ with col_prev:
         horizontal=True,
         key="pdf_color_mode",
     )
+
+    # ------------------------------------------------------------------
+    # THANH CÔNG CỤ DỊCH CHUYỂN CẢ CỐNG TRÁI / PHẢI SO VỚI TIM ĐƯỜNG
+    # ------------------------------------------------------------------
+    with st.container(border=True):
+        dir_label = (
+            "Đúng tim đường (0.00 m)"
+            if abs(proj.info.dx_cong) < 0.01
+            else (
+                f"Dịch Trái / Thượng lưu {abs(proj.info.dx_cong):.2f} m"
+                if proj.info.dx_cong < 0
+                else f"Dịch Phải / Hạ lưu {abs(proj.info.dx_cong):.2f} m"
+            )
+        )
+        st.caption(f"↔️ **Thanh công cụ dịch toàn bộ cống so với Tim đường (X = 0):** `{dir_label}`")
+        tb_cols = st.columns([1, 1, 1, 1.35, 1, 1, 1])
+        step_actions = [
+            ("⏪ -1.0m", -1.0),
+            ("◀ -0.5m", -0.5),
+            ("◀ -0.1m", -0.1),
+            ("⟲ Tim (0m)", None),
+            ("+0.1m ▶", 0.1),
+            ("+0.5m ▶", 0.5),
+            ("+1.0m ⏩", 1.0),
+        ]
+        for b_col, (b_lbl, delta) in zip(tb_cols, step_actions):
+            if b_col.button(b_lbl, width="stretch", key=f"shift_btn_{b_lbl}_{ver}_{shift_ver}"):
+                if delta is None:
+                    proj.info.dx_cong = 0.0
+                else:
+                    proj.info.dx_cong = round(max(-30.0, min(30.0, proj.info.dx_cong + delta)), 2)
+                st.session_state.shift_ver += 1
+                st.rerun()
+
+        sl_col, num_col = st.columns([3.2, 1.0])
+        new_dx_slider = sl_col.slider(
+            "Kéo dịch cả cống (âm = Trái/TL, dương = Phải/HL, đơn vị m)",
+            min_value=-15.0,
+            max_value=15.0,
+            value=max(-15.0, min(15.0, float(proj.info.dx_cong))),
+            step=0.1,
+            format="%.1f m",
+            label_visibility="collapsed",
+            key=f"dx_slider_{ver}_{shift_ver}",
+        )
+        if abs(new_dx_slider - proj.info.dx_cong) >= 1e-4 and abs(proj.info.dx_cong) <= 15.0:
+            proj.info.dx_cong = round(float(new_dx_slider), 2)
+
+        new_dx_num = num_col.number_input(
+            "dx (m)",
+            min_value=-30.0,
+            max_value=30.0,
+            value=float(proj.info.dx_cong),
+            step=0.1,
+            format="%.2f",
+            label_visibility="collapsed",
+            key=f"dx_num_{ver}_{shift_ver}",
+        )
+        if abs(new_dx_num - proj.info.dx_cong) >= 1e-4:
+            proj.info.dx_cong = round(float(new_dx_num), 2)
+            st.session_state.shift_ver += 1
+            st.rerun()
+
+    # Recompute geometry after toolbar shift update so preview & downloads reflect live position immediately
+    geom = compute_geometry(proj)
+    validations = validate_project(proj, geom)
 
     # Validation alerts
     for msg in validations:

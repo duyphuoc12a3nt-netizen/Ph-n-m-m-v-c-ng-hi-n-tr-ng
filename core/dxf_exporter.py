@@ -583,15 +583,22 @@ def _draw_single_sheet_in_msp(
     _add_concrete_hatch(msp, base_m, scale=0.05 * (S / 100.0))
     # Barrel vertical end closing lines
     msp.add_line(
-        to_long((-geom.l_tl, project.profile.z_day_tl)),
-        to_long((-geom.l_tl, project.profile.z_day_tl + project.section.h0)),
+        to_long((geom.x_barrel_tl, project.profile.z_day_tl)),
+        to_long((geom.x_barrel_tl, project.profile.z_day_tl + project.section.h0)),
         dxfattribs={"layer": "CONG_BETONG"},
     )
     msp.add_line(
-        to_long((geom.l_hl, project.profile.z_day_hl)),
-        to_long((geom.l_hl, project.profile.z_day_hl + project.section.h0)),
+        to_long((geom.x_barrel_hl, project.profile.z_day_hl)),
+        to_long((geom.x_barrel_hl, project.profile.z_day_hl + project.section.h0)),
         dxfattribs={"layer": "CONG_BETONG"},
     )
+    # Culvert center axis if shifted from road centerline
+    if abs(geom.dx_cong) >= 0.05:
+        msp.add_line(
+            to_long((geom.x_barrel_mid, project.profile.z_day_tim - project.section.t_day - 0.5)),
+            to_long((geom.x_barrel_mid, geom.z_top_tim + 0.6)),
+            dxfattribs={"layer": "TIM_DUONG"},
+        )
 
     # Headwalls
     for hp in lg.headwall_tl_polys + lg.headwall_hl_polys:
@@ -630,25 +637,25 @@ def _draw_single_sheet_in_msp(
     _add_elevation_marker(msp, *to_long((-geom.b_trai_eff, project.road.z_vai_trai)), project.road.z_vai_trai, k, side=-1, above=True)
     _, _, _, z_vai_p, _ = project.road.effective_right()
     _add_elevation_marker(msp, *to_long((geom.b_phai_eff, z_vai_p)), z_vai_p, k, side=1, above=True)
-    _add_elevation_marker(msp, *to_long((-geom.l_tl, project.profile.z_day_tl)), project.profile.z_day_tl, k, side=-1, above=True)
-    _add_elevation_marker(msp, *to_long((0.0, project.profile.z_day_tim)), project.profile.z_day_tim, k, side=1, above=True)
-    _add_elevation_marker(msp, *to_long((geom.l_hl, project.profile.z_day_hl)), project.profile.z_day_hl, k, side=1, above=True)
+    _add_elevation_marker(msp, *to_long((geom.x_barrel_tl, project.profile.z_day_tl)), project.profile.z_day_tl, k, side=-1, above=True)
+    _add_elevation_marker(msp, *to_long((geom.x_barrel_mid, project.profile.z_day_tim)), project.profile.z_day_tim, k, side=1, above=True)
+    _add_elevation_marker(msp, *to_long((geom.x_barrel_hl, project.profile.z_day_hl)), project.profile.z_day_hl, k, side=1, above=True)
 
     # Slope arrows inside barrel
     z_mid_1 = 0.5 * (project.profile.z_day_tl + project.profile.z_day_tim) + project.section.h0 * 0.55
     z_mid_2 = 0.5 * (project.profile.z_day_tim + project.profile.z_day_hl) + project.section.h0 * 0.55
     _add_slope_arrow(
         msp,
-        to_long((-geom.l_tl * 0.85, z_mid_1)),
-        to_long((-geom.l_tl * 0.15, z_mid_1)),
+        to_long((geom.x_barrel_mid - geom.l_tl * 0.85, z_mid_1)),
+        to_long((geom.x_barrel_mid - geom.l_tl * 0.15, z_mid_1)),
         geom.i1_pct,
         k,
         "i1",
     )
     _add_slope_arrow(
         msp,
-        to_long((geom.l_hl * 0.15, z_mid_2)),
-        to_long((geom.l_hl * 0.85, z_mid_2)),
+        to_long((geom.x_barrel_mid + geom.l_hl * 0.15, z_mid_2)),
+        to_long((geom.x_barrel_mid + geom.l_hl * 0.85, z_mid_2)),
         geom.i2_pct,
         k,
         "i2",
@@ -708,19 +715,30 @@ def _draw_single_sheet_in_msp(
     y_dim_b2 = y_dim_b1 - 4.3 * k
     y_dim_b3 = y_dim_b2 - 4.3 * k
 
-    # Tier 1 — Barrel halves
+    # Eccentricity dimension e = dx_cong between road centerline X=0 and culvert center X=dx_cong
+    if abs(geom.dx_cong) >= 0.05:
+        y_ecc = to_long((0.0, max(geom.z_top_tl, geom.z_top_tim, geom.z_top_hl)))[1] + 2.8 * k
+        _add_linear_dim(
+            msp,
+            to_long((0.0, geom.z_top_tim)),
+            to_long((geom.x_barrel_mid, geom.z_top_tim)),
+            (to_long((0.5 * geom.x_barrel_mid, 0.0))[0], y_ecc),
+            dim_main,
+        )
+
+    # Tier 1 — Barrel halves (measured around culvert center x_barrel_mid)
     _add_linear_dim(
         msp,
-        to_long((-geom.l_tl, prof.z_day_tl - sec.t_day)),
-        to_long((0.0, prof.z_day_tim - sec.t_day)),
-        (to_long((-geom.l_tl / 2.0, 0.0))[0], y_dim_b1),
+        to_long((geom.x_barrel_tl, prof.z_day_tl - sec.t_day)),
+        to_long((geom.x_barrel_mid, prof.z_day_tim - sec.t_day)),
+        (to_long((0.5 * (geom.x_barrel_tl + geom.x_barrel_mid), 0.0))[0], y_dim_b1),
         dim_main,
     )
     _add_linear_dim(
         msp,
-        to_long((0.0, prof.z_day_tim - sec.t_day)),
-        to_long((geom.l_hl, prof.z_day_hl - sec.t_day)),
-        (to_long((geom.l_hl / 2.0, 0.0))[0], y_dim_b1),
+        to_long((geom.x_barrel_mid, prof.z_day_tim - sec.t_day)),
+        to_long((geom.x_barrel_hl, prof.z_day_hl - sec.t_day)),
+        (to_long((0.5 * (geom.x_barrel_mid + geom.x_barrel_hl), 0.0))[0], y_dim_b1),
         dim_main,
     )
     # Tier 1 — Headwall thicknesses t_td (TL & HL)
@@ -728,16 +746,16 @@ def _draw_single_sheet_in_msp(
         _add_linear_dim(
             msp,
             to_long((geom.x_hw_tl_out, prof.z_day_tl - hw.d_mong)),
-            to_long((-geom.l_tl, prof.z_day_tl - sec.t_day)),
-            (to_long((0.5 * (geom.x_hw_tl_out - geom.l_tl), 0.0))[0], y_dim_b1),
+            to_long((geom.x_barrel_tl, prof.z_day_tl - sec.t_day)),
+            (to_long((0.5 * (geom.x_hw_tl_out + geom.x_barrel_tl), 0.0))[0], y_dim_b1),
             dim_main,
         )
     if hw.has_hl:
         _add_linear_dim(
             msp,
-            to_long((geom.l_hl, prof.z_day_hl - sec.t_day)),
+            to_long((geom.x_barrel_hl, prof.z_day_hl - sec.t_day)),
             to_long((geom.x_hw_hl_out, prof.z_day_hl - hw.d_mong)),
-            (to_long((0.5 * (geom.l_hl + geom.x_hw_hl_out), 0.0))[0], y_dim_b1),
+            (to_long((0.5 * (geom.x_barrel_hl + geom.x_hw_hl_out), 0.0))[0], y_dim_b1),
             dim_main,
         )
     # Tier 1 — Aprons L_sc (TL & HL)
@@ -786,9 +804,9 @@ def _draw_single_sheet_in_msp(
         )
     _add_linear_dim(
         msp,
-        to_long((-geom.l_tl, prof.z_day_tl - sec.t_day)),
-        to_long((geom.l_hl, prof.z_day_hl - sec.t_day)),
-        (to_long((0.0, 0.0))[0], y_dim_b2),
+        to_long((geom.x_barrel_tl, prof.z_day_tl - sec.t_day)),
+        to_long((geom.x_barrel_hl, prof.z_day_hl - sec.t_day)),
+        (to_long((geom.x_barrel_mid, 0.0))[0], y_dim_b2),
         dim_main,
     )
     if ww.has_hl:
@@ -821,8 +839,8 @@ def _draw_single_sheet_in_msp(
             dim_main,
             angle=90.0,
         )
-    # 2. Clear culvert height H0 inside barrel near center
-    x_h0 = min(1.8, geom.l_hl * 0.25)
+    # 2. Clear culvert height H0 inside barrel near culvert center
+    x_h0 = geom.x_barrel_mid + min(1.8, geom.l_hl * 0.25)
     _add_linear_dim(
         msp,
         to_long((x_h0, prof.z_day_tim)),
@@ -979,35 +997,50 @@ def _draw_single_sheet_in_msp(
     y_p_b2 = y_p_b1 - 4.2 * k
     y_p_b3 = y_p_b2 - 4.2 * k
 
+    # Culvert center mark on Plan if shifted from road centerline
+    if abs(geom.dx_cong) >= 0.05:
+        msp.add_line(
+            to_plan((geom.x_barrel_mid, -b_half - 1.0)),
+            to_plan((geom.x_barrel_mid, b_half + 1.0)),
+            dxfattribs={"layer": "TIM_DUONG"},
+        )
+        _add_linear_dim(
+            msp,
+            to_plan((0.0, b_half + 0.5)),
+            to_plan((geom.x_barrel_mid, b_half + 0.5)),
+            (to_plan((0.5 * geom.x_barrel_mid, 0.0))[0], to_plan((0.0, b_half))[1] + 4.0 * k),
+            dim_main,
+        )
+
     # Tier 1: L_gc_TL | L_sc_TL | t_td_TL | L_TL | L_HL | t_td_HL | L_sc_HL | L_gc_HL
     _add_linear_dim(
         msp,
-        to_plan((-geom.l_tl, -b_half)),
-        to_plan((0.0, -b_half)),
-        (to_plan((-geom.l_tl / 2.0, 0.0))[0], y_p_b1),
+        to_plan((geom.x_barrel_tl, -b_half)),
+        to_plan((geom.x_barrel_mid, -b_half)),
+        (to_plan((0.5 * (geom.x_barrel_tl + geom.x_barrel_mid), 0.0))[0], y_p_b1),
         dim_main,
     )
     _add_linear_dim(
         msp,
-        to_plan((0.0, -b_half)),
-        to_plan((geom.l_hl, -b_half)),
-        (to_plan((geom.l_hl / 2.0, 0.0))[0], y_p_b1),
+        to_plan((geom.x_barrel_mid, -b_half)),
+        to_plan((geom.x_barrel_hl, -b_half)),
+        (to_plan((0.5 * (geom.x_barrel_mid + geom.x_barrel_hl), 0.0))[0], y_p_b1),
         dim_main,
     )
     if hw.has_tl:
         _add_linear_dim(
             msp,
             to_plan((geom.x_hw_tl_out, -half_hw)),
-            to_plan((-geom.l_tl, -half_hw)),
-            (to_plan((0.5 * (geom.x_hw_tl_out - geom.l_tl), 0.0))[0], y_p_b1),
+            to_plan((geom.x_barrel_tl, -half_hw)),
+            (to_plan((0.5 * (geom.x_hw_tl_out + geom.x_barrel_tl), 0.0))[0], y_p_b1),
             dim_main,
         )
     if hw.has_hl:
         _add_linear_dim(
             msp,
-            to_plan((geom.l_hl, -half_hw)),
+            to_plan((geom.x_barrel_hl, -half_hw)),
             to_plan((geom.x_hw_hl_out, -half_hw)),
-            (to_plan((0.5 * (geom.l_hl + geom.x_hw_hl_out), 0.0))[0], y_p_b1),
+            (to_plan((0.5 * (geom.x_barrel_hl + geom.x_hw_hl_out), 0.0))[0], y_p_b1),
             dim_main,
         )
     if ap.enabled and ap.l_sc_tl > 0:
@@ -1054,9 +1087,9 @@ def _draw_single_sheet_in_msp(
         )
     _add_linear_dim(
         msp,
-        to_plan((-geom.l_tl, -b_half)),
-        to_plan((geom.l_hl, -b_half)),
-        (to_plan((0.0, 0.0))[0], y_p_b2),
+        to_plan((geom.x_barrel_tl, -b_half)),
+        to_plan((geom.x_barrel_hl, -b_half)),
+        (to_plan((geom.x_barrel_mid, 0.0))[0], y_p_b2),
         dim_main,
     )
     if ww.has_hl:
@@ -1078,23 +1111,24 @@ def _draw_single_sheet_in_msp(
     )
 
     # Vertical (Y-width) dimensions on Plan View:
-    # 1. Culvert outer width B_tong (inside barrel near center)
-    x_b_dim = to_plan((min(2.2, geom.l_hl * 0.3), 0.0))[0]
+    # 1. Culvert outer width B_tong (inside barrel near culvert center)
+    x_bm_m = geom.x_barrel_mid + min(2.2, geom.l_hl * 0.3)
+    x_b_dim = to_plan((x_bm_m, 0.0))[0]
     _add_linear_dim(
         msp,
-        to_plan((min(2.2, geom.l_hl * 0.3), -b_half)),
-        to_plan((min(2.2, geom.l_hl * 0.3), b_half)),
+        to_plan((x_bm_m, -b_half)),
+        to_plan((x_bm_m, b_half)),
         (x_b_dim, to_plan((0.0, 0.0))[1]),
         dim_main,
         angle=90.0,
     )
     # 2. Headwall total width B_td & wing projection e_vai (at TL headwall)
     if hw.has_tl:
-        x_hw_dim = to_plan((-geom.l_tl, 0.0))[0] + 3.2 * k
+        x_hw_dim = to_plan((geom.x_barrel_tl, 0.0))[0] + 3.2 * k
         _add_linear_dim(
             msp,
-            to_plan((-geom.l_tl, -half_hw)),
-            to_plan((-geom.l_tl, half_hw)),
+            to_plan((geom.x_barrel_tl, -half_hw)),
+            to_plan((geom.x_barrel_tl, half_hw)),
             (x_hw_dim, to_plan((0.0, 0.0))[1]),
             dim_main,
             angle=90.0,
@@ -1249,10 +1283,30 @@ def _draw_single_sheet_in_msp(
         angle=90.0,
     )
 
-    # Thickness note below cross section
+    # Chamfer dimensions & callout on Cross-Section
+    ctx, cty, cdx, cdy = sec.effective_chamfers()
+    u_first_left = -half_b + sec.t_vach_ngoai
+    if ctx > 1e-4 and cty > 1e-4:
+        _add_linear_dim(
+            msp,
+            to_cs((u_first_left, z0 + sec.h0)),
+            to_cs((u_first_left + ctx, z0 + sec.h0)),
+            (to_cs((u_first_left + ctx * 0.5, z0 + sec.h0))[0], to_cs((0.0, z0 + sec.h0))[1] - 2.6 * k),
+            dim_cs,
+        )
+    if not sec.vat_doi_xung and cdx > 1e-4 and cdy > 1e-4:
+        _add_linear_dim(
+            msp,
+            to_cs((u_first_left, z0)),
+            to_cs((u_first_left + cdx, z0)),
+            (to_cs((u_first_left + cdx * 0.5, z0))[0], to_cs((0.0, z0))[1] + 2.6 * k),
+            dim_cs,
+        )
+
+    # Thickness & chamfer note below cross section
     note_cs = (
-        f"Nắp={sec.t_nap:.2f}m | Đáy={sec.t_day:.2f}m | Vách={sec.t_vach_ngoai:.2f}m | "
-        f"Vát={sec.vat_nach:.2f}m | Đệm={sec.t_dem_than:.2f}m"
+        f"Nắp={sec.t_nap:.2f} | Đáy={sec.t_day:.2f} | Vách={sec.t_vach_ngoai:.2f} | "
+        f"Vát: {sec.chamfer_label()} | Đệm={sec.t_dem_than:.2f}m"
     )
     t_cs_note = msp.add_text(
         note_cs,
@@ -1290,11 +1344,16 @@ def _survey_table_rows(project: CulvertProject, geom: CulvertGeometry) -> list[t
         if prof.z_day_tim < min(prof.z_day_tl, prof.z_day_hl)
         else "Bình thường"
     )
+    dx_txt = (
+        "Đúng tim"
+        if abs(geom.dx_cong) < 0.01
+        else f"Dịch {'Trái' if geom.dx_cong < 0 else 'Phải'} {abs(geom.dx_cong):.2f}m"
+    )
     return [
         ("Lý trình / Ký hiệu", f"{info.ly_trinh}  ({info.ky_hieu})"),
-        ("Loại & Khẩu độ", f"Cống hộp {sec.so_cua}×({sec.b0:g}×{sec.h0:g}) m"),
+        ("Loại & Khẩu độ", f"Cống hộp {sec.so_cua}×({sec.b0:g}×{sec.h0:g}) m | Vát: {sec.chamfer_label()}"),
         ("Phủ bì thân cống", f"B = {sec.total_outer_width:.2f} m; H = {sec.total_outer_height:.2f} m"),
-        ("Góc xiên / Chiều dài L", f"α = {info.goc_xien:g}°; L = {geom.l_total:.2f} m ({geom.l_tl:.2f}+{geom.l_hl:.2f})"),
+        ("Góc xiên / Chiều dài L", f"α = {info.goc_xien:g}°; L = {geom.l_total:.2f} m ({dx_txt})"),
         ("Bề rộng nền đường", f"Trái {road.b_trai:.2f} m / Phải {b_p:.2f} m (1:{road.m_taluy_trai:g} & 1:{m_p:g})"),
         ("Cao độ tim / vai đường", f"Tim {road.z_tim:+.2f} m; Vai T {road.z_vai_trai:+.2f} / P {z_vp:+.2f} m"),
         ("Cao độ đáy TL / Tim / HL", f"{prof.z_day_tl:+.2f} / {prof.z_day_tim:+.2f} / {prof.z_day_hl:+.2f} m"),

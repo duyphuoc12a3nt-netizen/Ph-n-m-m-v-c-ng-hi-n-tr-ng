@@ -1,0 +1,164 @@
+{
+  "metadata": {
+    "source_dxf": "trac ngang chuan.dxf",
+    "cad_family": "Vietnamese Road Cross-Section (Nova-TDN / ANDDesign standard)",
+    "drawing_units": "m",
+    "verified_station": "KM0+087.90",
+    "verified_stake": "29a",
+    "notes": "Extracted directly from trac ngang chuan.dxf. Real elevation formula: Z_real = (Y_cad - Y_MSS) + MSS_value; horizontal offset formula: X_rel = X_cad - X_tim."
+  },
+  "layer_roles": {
+    "natural_ground": {
+      "primary": ["plinetntn"],
+      "aliases": ["plinetdtn", "dtn", "dat_tu_nhien", "tn", "eg", "natural_ground", "matdattunhien"],
+      "aci": 3,
+      "linetype": "Continuous",
+      "description": "Đường mặt đất tự nhiên (ĐTN) dạng LWPOLYLINE liên tục"
+    },
+    "centerline": {
+      "primary": ["entdauco"],
+      "aliases": ["tim_duong", "timduong", "timtuyen", "duong tim", "cl", "centerline"],
+      "aci": 3,
+      "linetype": "Continuous",
+      "description": "Trục tim tuyến (LINE đứng + INSERT DauCo + TEXT lý trình/cọc)"
+    },
+    "pavement_left": {
+      "primary": ["Mat duong 1 Trai"],
+      "aliases": ["mat duong trai", "matduongtrai", "md_trai", "xe chay trai"],
+      "aci": 1,
+      "linetype": "Continuous",
+      "description": "Phần mặt đường xe chạy phía Trái (từ tim ra mép mặt đường)"
+    },
+    "pavement_right": {
+      "primary": ["Mat duong 1 Phai"],
+      "aliases": ["mat duong phai", "matduongphai", "md_phai", "xe chay phai"],
+      "aci": 1,
+      "linetype": "Continuous",
+      "description": "Phần mặt đường xe chạy phía Phải (từ tim ra mép mặt đường)"
+    },
+    "pavement_combined": {
+      "primary": [],
+      "aliases": ["mat duong", "matduong", "nen_duong", "tracngangtk", "enttnthietke"],
+      "aci": 1,
+      "linetype": "Continuous",
+      "description": "Layer dự phòng khi mặt đường Trái+Phải gộp chung 1 polyline"
+    },
+    "paved_shoulder_left": {
+      "primary": ["Ranh dan Trai"],
+      "aliases": ["le gia co trai", "legiacotrai", "le_gc_trai", "le trai"],
+      "aci": 4,
+      "linetype": "Continuous",
+      "description": "Rãnh đan / Lề gia cố phía Trái"
+    },
+    "paved_shoulder_right": {
+      "primary": ["Ranh dan Phai"],
+      "aliases": ["le gia co phai", "legiacophai", "le_gc_phai", "le phai"],
+      "aci": 4,
+      "linetype": "Continuous",
+      "description": "Rãnh đan / Lề gia cố phía Phải"
+    },
+    "outer_shoulder_left": {
+      "primary": ["Via he Trai"],
+      "aliases": ["le dat trai", "ledattrai", "via he trai", "le_ngoai_trai"],
+      "aci": 3,
+      "linetype": "Continuous",
+      "description": "Vỉa hè / Lề đất phía Trái (từ mép rãnh đan/lề gia cố ra vai đường)"
+    },
+    "outer_shoulder_right": {
+      "primary": ["Via he Phai"],
+      "aliases": ["le dat phai", "ledatphai", "via he phai", "le_ngoai_phai"],
+      "aci": 3,
+      "linetype": "Continuous",
+      "description": "Vỉa hè / Lề đất phía Phải (từ mép rãnh đan/lề gia cố ra vai đường)"
+    },
+    "slope_left": {
+      "primary": ["Taluy Trai"],
+      "aliases": ["plinetaluytrai", "taluy_trai", "taluy_maidap", "taluy_maidao"],
+      "aci": 1,
+      "linetype": "Continuous",
+      "description": "Mái taluy đào/đắp phía Trái"
+    },
+    "slope_right": {
+      "primary": ["Taluy Phai"],
+      "aliases": ["plinetaluyphai", "taluy_phai", "taluy_maidap", "taluy_maidao"],
+      "aci": 1,
+      "linetype": "Continuous",
+      "description": "Mái taluy đào/đắp phía Phải"
+    },
+    "mss_datum_text": {
+      "primary": ["MSSTracNgang"],
+      "aliases": ["mss", "mucsosanh", "datum"],
+      "aci": 5,
+      "linetype": "Continuous",
+      "description": "Chữ ghi mức so sánh (VD: 'MSS: 0.00')"
+    },
+    "natural_table": {
+      "primary": ["enttntunhien"],
+      "aliases": ["bangtn", "caodotn"],
+      "aci": 3,
+      "linetype": "Continuous",
+      "description": "Khung bảng trắc ngang (đường đỉnh bảng = đường mức so sánh Y_MSS) & số liệu ĐTN"
+    },
+    "design_annotations": {
+      "primary": ["DienTKTN"],
+      "aliases": ["dientk", "caodotk", "ghichu_tn"],
+      "aci": 2,
+      "linetype": "Continuous",
+      "description": "Ghi chú cao độ thiết kế, khoảng cách lẻ, độ dốc ngang (2%%%, 5%%%) & độ dốc taluy (1:1.50)"
+    },
+    "drop_lines_natural": {
+      "primary": ["linedongtn"],
+      "aliases": [],
+      "aci": 8,
+      "linetype": "Continuous",
+      "description": "Đường gióng đứng từ ĐTN xuống đường chuẩn Y_MSS"
+    },
+    "drop_lines_design": {
+      "primary": ["DuongdongTK"],
+      "aliases": [],
+      "aci": 2,
+      "linetype": "Continuous",
+      "description": "Đường gióng đứng từ nền thiết kế xuống đường chuẩn Y_MSS"
+    }
+  },
+  "coordinate_rules": {
+    "centerline_origin": "X_rel = X_cad - X_tim (X < 0: Trái/Thượng lưu, X > 0: Phải/Hạ lưu)",
+    "elevation_formula": "Z_real = (Y_cad - Y_MSS) + MSS_value",
+    "default_dtn_dedup_tol_m": 0.05,
+    "auto_unit_detection": {
+      "enabled": true,
+      "road_half_width_m_range": [1.5, 40.0],
+      "scale_candidates": {
+        "m": 1.0,
+        "cm": 0.01,
+        "mm": 0.001
+      }
+    }
+  },
+  "verified_reference_values": {
+    "ly_trinh": "KM0+087.90",
+    "x_tim_cad": 34.083,
+    "y_mss_cad": 9.216,
+    "mss_value": 0.0,
+    "z_tim": 9.535,
+    "z_vai_trai": 9.616,
+    "z_vai_phai": 9.616,
+    "b_trai": 13.5,
+    "b_phai": 13.5,
+    "b_nen": 27.0,
+    "b_mat_trai": 7.2,
+    "b_mat_phai": 7.2,
+    "b_mat": 14.4,
+    "b_le_giaco_trai": 0.3,
+    "b_le_giaco_phai": 0.3,
+    "b_le_ngoai_trai": 6.0,
+    "b_le_ngoai_phai": 6.0,
+    "i_mat_trai_pct": 2.0,
+    "i_mat_phai_pct": 2.0,
+    "i_le_trai_pct": 2.0,
+    "i_le_phai_pct": 2.0,
+    "m_taluy_trai": 1.5,
+    "m_taluy_phai": 1.5,
+    "dtn_raw_points": 20
+  }
+}

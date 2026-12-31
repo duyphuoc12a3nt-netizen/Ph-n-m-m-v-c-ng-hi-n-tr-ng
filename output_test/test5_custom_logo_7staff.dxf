@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461406.580752315
+2461406.653252315
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461406.580752315
+2461406.653252315
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-455
+464
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{4FC1A1EB-318D-4104-BA47-2BC8CC4F0632}
+{1FB8A74E-7A1A-4759-92A2-594555FEF36F}
   9
 $VERSIONGUID
   2
-{346F8705-F734-46B6-94F9-8E16BB3EA64D}
+{6F20D798-DEE5-4F29-955C-0E5C847F2215}
   9
 $EXTNAMES
 290
@@ -1371,9 +1371,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1387,9 +1387,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -3501,7 +3501,7 @@ ACAD
   0
 APPID
   5
-452
+461
 330
 3
 100
@@ -3515,7 +3515,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-453
+462
 330
 3
 100
@@ -5493,7 +5493,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-51
+52
   0
 BLOCK_RECORD
   5
@@ -6506,6 +6506,26 @@ AcDbSymbolTableRecord
 AcDbBlockTableRecord
   2
 *D45
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+42D
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+*D46
 340
 0
  70
@@ -20577,6 +20597,258 @@ AcDbEntity
 100
 AcDbBlockEnd
   0
+BLOCK
+  5
+42E
+330
+42D
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+*D46
+ 70
+1
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+*D46
+  1
+
+  0
+LINE
+  5
+430
+330
+42D
+100
+AcDbEntity
+  8
+0
+ 62
+8
+100
+AcDbLine
+ 10
+34.0
+ 20
+24.35
+ 30
+0.0
+ 11
+34.0
+ 21
+24.065
+ 31
+0.0
+  0
+LINE
+  5
+431
+330
+42D
+100
+AcDbEntity
+  8
+0
+ 62
+8
+100
+AcDbLine
+ 10
+34.4
+ 20
+24.35
+ 30
+0.0
+ 11
+34.4
+ 21
+24.065
+ 31
+0.0
+  0
+INSERT
+  5
+432
+330
+42D
+100
+AcDbEntity
+  8
+KICH_THUOC
+ 62
+8
+100
+AcDbBlockReference
+  2
+_CLOSEDFILLED
+ 10
+34.0
+ 20
+24.14
+ 30
+0.0
+ 41
+0.12
+ 42
+0.12
+ 50
+180.0
+  0
+INSERT
+  5
+434
+330
+42D
+100
+AcDbEntity
+  8
+KICH_THUOC
+ 62
+8
+100
+AcDbBlockReference
+  2
+_CLOSEDFILLED
+ 10
+34.4
+ 20
+24.14
+ 30
+0.0
+ 41
+0.12
+ 42
+0.12
+  0
+LINE
+  5
+436
+330
+42D
+100
+AcDbEntity
+  8
+0
+ 62
+8
+100
+AcDbLine
+ 10
+34.12
+ 20
+24.14
+ 30
+0.0
+ 11
+34.28
+ 21
+24.14
+ 31
+0.0
+  0
+MTEXT
+  5
+437
+330
+42D
+100
+AcDbEntity
+  8
+KICH_THUOC
+ 62
+4
+100
+AcDbMText
+ 10
+34.2
+ 20
+24.285
+ 30
+0.0
+ 40
+0.18000000000000002
+ 71
+5
+  1
+0,20
+  7
+ARIAL_UNI
+  0
+POINT
+  5
+438
+330
+42D
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+34.0
+ 20
+24.14
+ 30
+0.0
+  0
+POINT
+  5
+439
+330
+42D
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+34.0
+ 20
+24.400000000000002
+ 30
+0.0
+  0
+POINT
+  5
+43A
+330
+42D
+100
+AcDbEntity
+  8
+Defpoints
+100
+AcDbPoint
+ 10
+34.4
+ 20
+24.400000000000002
+ 30
+0.0
+  0
+ENDBLK
+  5
+42F
+330
+42D
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
 ENDSEC
   0
 SECTION
@@ -32921,9 +33193,63 @@ AcDbAlignedDimension
 100
 AcDbRotatedDimension
   0
-TEXT
+DIMENSION
   5
 42C
+330
+17
+100
+AcDbEntity
+  8
+KICH_THUOC
+100
+AcDbDimension
+280
+0
+  2
+*D46
+  3
+TL_CS_1_50_ON_100
+ 10
+34.0
+ 20
+24.14
+ 30
+0.0
+ 11
+34.2
+ 21
+24.285
+ 31
+0.0
+ 70
+32
+ 71
+5
+  1
+<>
+100
+AcDbAlignedDimension
+ 13
+34.0
+ 23
+24.400000000000002
+ 33
+0.0
+ 14
+34.4
+ 24
+24.400000000000002
+ 34
+0.0
+ 50
+0.0
+100
+AcDbRotatedDimension
+  0
+TEXT
+  5
+43B
 330
 17
 100
@@ -32941,7 +33267,7 @@ AcDbText
  40
 0.15500000000000003
   1
-Nắp=0.25m | Đáy=0.25m | Vách=0.25m | Vát=0.20m | Đệm=0.15m
+Nắp=0.25 | Đáy=0.25 | Vách=0.25 | Vát: 0.20×0.20m | Đệm=0.15m
   7
 ARIAL_UNI
  72
@@ -32959,7 +33285,7 @@ AcDbText
   0
 TEXT
   5
-42D
+43C
 330
 17
 100
@@ -32997,7 +33323,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-42E
+43D
 330
 17
 100
@@ -33029,7 +33355,7 @@ AcDbPolyline
   0
 LINE
   5
-42F
+43E
 330
 17
 100
@@ -33053,7 +33379,7 @@ AcDbLine
   0
 LINE
   5
-430
+43F
 330
 17
 100
@@ -33077,7 +33403,7 @@ AcDbLine
   0
 TEXT
   5
-431
+440
 330
 17
 100
@@ -33113,7 +33439,7 @@ AcDbText
   0
 LINE
   5
-432
+441
 330
 17
 100
@@ -33137,7 +33463,7 @@ AcDbLine
   0
 TEXT
   5
-433
+442
 330
 17
 100
@@ -33173,7 +33499,7 @@ AcDbText
   0
 TEXT
   5
-434
+443
 330
 17
 100
@@ -33209,7 +33535,7 @@ AcDbText
   0
 LINE
   5
-435
+444
 330
 17
 100
@@ -33233,7 +33559,7 @@ AcDbLine
   0
 TEXT
   5
-436
+445
 330
 17
 100
@@ -33269,7 +33595,7 @@ AcDbText
   0
 TEXT
   5
-437
+446
 330
 17
 100
@@ -33287,7 +33613,7 @@ AcDbText
  40
 0.16000000000000003
   1
-Cống hộp 1×(2×2) m
+Cống hộp 1×(2×2) m | Vát: 0.20×0.20m
   7
 ARIAL_BOLD
  41
@@ -33305,7 +33631,7 @@ AcDbText
   0
 LINE
   5
-438
+447
 330
 17
 100
@@ -33329,7 +33655,7 @@ AcDbLine
   0
 TEXT
   5
-439
+448
 330
 17
 100
@@ -33365,7 +33691,7 @@ AcDbText
   0
 TEXT
   5
-43A
+449
 330
 17
 100
@@ -33401,7 +33727,7 @@ AcDbText
   0
 LINE
   5
-43B
+44A
 330
 17
 100
@@ -33425,7 +33751,7 @@ AcDbLine
   0
 TEXT
   5
-43C
+44B
 330
 17
 100
@@ -33461,7 +33787,7 @@ AcDbText
   0
 TEXT
   5
-43D
+44C
 330
 17
 100
@@ -33479,7 +33805,7 @@ AcDbText
  40
 0.16000000000000003
   1
-α = 90°; L = 15.84 m (7.70+8.15)
+α = 90°; L = 15.84 m (Đúng tim)
   7
 ARIAL_BOLD
  41
@@ -33497,7 +33823,7 @@ AcDbText
   0
 LINE
   5
-43E
+44D
 330
 17
 100
@@ -33521,7 +33847,7 @@ AcDbLine
   0
 TEXT
   5
-43F
+44E
 330
 17
 100
@@ -33557,7 +33883,7 @@ AcDbText
   0
 TEXT
   5
-440
+44F
 330
 17
 100
@@ -33593,7 +33919,7 @@ AcDbText
   0
 LINE
   5
-441
+450
 330
 17
 100
@@ -33617,7 +33943,7 @@ AcDbLine
   0
 TEXT
   5
-442
+451
 330
 17
 100
@@ -33653,7 +33979,7 @@ AcDbText
   0
 TEXT
   5
-443
+452
 330
 17
 100
@@ -33689,7 +34015,7 @@ AcDbText
   0
 LINE
   5
-444
+453
 330
 17
 100
@@ -33713,7 +34039,7 @@ AcDbLine
   0
 TEXT
   5
-445
+454
 330
 17
 100
@@ -33749,7 +34075,7 @@ AcDbText
   0
 TEXT
   5
-446
+455
 330
 17
 100
@@ -33785,7 +34111,7 @@ AcDbText
   0
 LINE
   5
-447
+456
 330
 17
 100
@@ -33809,7 +34135,7 @@ AcDbLine
   0
 TEXT
   5
-448
+457
 330
 17
 100
@@ -33845,7 +34171,7 @@ AcDbText
   0
 TEXT
   5
-449
+458
 330
 17
 100
@@ -33881,7 +34207,7 @@ AcDbText
   0
 LINE
   5
-44A
+459
 330
 17
 100
@@ -33905,7 +34231,7 @@ AcDbLine
   0
 TEXT
   5
-44B
+45A
 330
 17
 100
@@ -33941,7 +34267,7 @@ AcDbText
   0
 TEXT
   5
-44C
+45B
 330
 17
 100
@@ -33977,7 +34303,7 @@ AcDbText
   0
 LINE
   5
-44D
+45C
 330
 17
 100
@@ -34001,7 +34327,7 @@ AcDbLine
   0
 TEXT
   5
-44E
+45D
 330
 17
 100
@@ -34037,7 +34363,7 @@ AcDbText
   0
 TEXT
   5
-44F
+45E
 330
 17
 100
@@ -34073,7 +34399,7 @@ AcDbText
   0
 TEXT
   5
-450
+45F
 330
 17
 100
@@ -34109,7 +34435,7 @@ AcDbText
   0
 TEXT
   5
-451
+460
 330
 17
 100
@@ -35241,7 +35567,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-454
+463
   0
 DICTIONARYVAR
   5
@@ -35253,7 +35579,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T06:56:17.099427+00:00
+1.4.5 @ 2026-12-31T08:40:41.343706+00:00
   0
 VISUALSTYLE
   5
@@ -36037,7 +36363,7 @@ B3
   0
 DICTIONARYVAR
   5
-454
+463
 330
 2D
 100
@@ -36045,7 +36371,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-31T06:56:17.339457+00:00
+1.4.5 @ 2026-12-31T08:40:41.590493+00:00
   0
 ENDSEC
   0

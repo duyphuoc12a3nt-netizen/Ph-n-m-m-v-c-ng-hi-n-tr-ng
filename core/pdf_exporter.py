@@ -763,10 +763,16 @@ def _draw_page(
     _draw_polyline_mm(c, roof_mm, closed=True)
     _draw_polyline_mm(c, base_mm, closed=True)
     # Barrel opening end lines
-    for xe, ze in [(-geom.l_tl, project.profile.z_day_tl), (geom.l_hl, project.profile.z_day_hl)]:
+    for xe, ze in [(geom.x_barrel_tl, project.profile.z_day_tl), (geom.x_barrel_hl, project.profile.z_day_hl)]:
         p_a = to_long((xe, ze))
         p_b = to_long((xe, ze + project.section.h0))
         c.line(p_a[0] * mm, p_a[1] * mm, p_b[0] * mm, p_b[1] * mm)
+    # Culvert center axis if shifted from road centerline
+    if abs(geom.dx_cong) >= 0.05:
+        _set_layer_style(c, "TIM_DUONG", color_mode)
+        cc_b = to_long((geom.x_barrel_mid, project.profile.z_day_tim - project.section.t_day - 0.5))
+        cc_t = to_long((geom.x_barrel_mid, geom.z_top_tim + 0.6))
+        c.line(cc_b[0] * mm, cc_b[1] * mm, cc_t[0] * mm, cc_t[1] * mm)
 
     # Headwalls
     for hp in lg.headwall_tl_polys + lg.headwall_hl_polys:
@@ -808,18 +814,18 @@ def _draw_page(
     _draw_elev_marker_mm(c, *to_long((0.0, project.road.z_tim)), project.road.z_tim, color_mode, side=1, above=True)
     _draw_elev_marker_mm(c, *to_long((-geom.b_trai_eff, project.road.z_vai_trai)), project.road.z_vai_trai, color_mode, side=-1, above=True)
     _draw_elev_marker_mm(c, *to_long((geom.b_phai_eff, z_vai_p)), z_vai_p, color_mode, side=1, above=True)
-    _draw_elev_marker_mm(c, *to_long((-geom.l_tl, project.profile.z_day_tl)), project.profile.z_day_tl, color_mode, side=-1, above=True)
-    _draw_elev_marker_mm(c, *to_long((0.0, project.profile.z_day_tim)), project.profile.z_day_tim, color_mode, side=1, above=True)
-    _draw_elev_marker_mm(c, *to_long((geom.l_hl, project.profile.z_day_hl)), project.profile.z_day_hl, color_mode, side=1, above=True)
+    _draw_elev_marker_mm(c, *to_long((geom.x_barrel_tl, project.profile.z_day_tl)), project.profile.z_day_tl, color_mode, side=-1, above=True)
+    _draw_elev_marker_mm(c, *to_long((geom.x_barrel_mid, project.profile.z_day_tim)), project.profile.z_day_tim, color_mode, side=1, above=True)
+    _draw_elev_marker_mm(c, *to_long((geom.x_barrel_hl, project.profile.z_day_hl)), project.profile.z_day_hl, color_mode, side=1, above=True)
 
     # Slope arrows inside barrel
     z_m1 = 0.5 * (project.profile.z_day_tl + project.profile.z_day_tim) + project.section.h0 * 0.52
     z_m2 = 0.5 * (project.profile.z_day_tim + project.profile.z_day_hl) + project.section.h0 * 0.52
     _draw_slope_arrow_mm(
-        c, to_long((-geom.l_tl * 0.85, z_m1)), to_long((-geom.l_tl * 0.15, z_m1)), geom.i1_pct, color_mode, "i1"
+        c, to_long((geom.x_barrel_mid - geom.l_tl * 0.85, z_m1)), to_long((geom.x_barrel_mid - geom.l_tl * 0.15, z_m1)), geom.i1_pct, color_mode, "i1"
     )
     _draw_slope_arrow_mm(
-        c, to_long((geom.l_hl * 0.15, z_m2)), to_long((geom.l_hl * 0.85, z_m2)), geom.i2_pct, color_mode, "i2"
+        c, to_long((geom.x_barrel_mid + geom.l_hl * 0.15, z_m2)), to_long((geom.x_barrel_mid + geom.l_hl * 0.85, z_m2)), geom.i2_pct, color_mode, "i2"
     )
 
     # Labels TL / HL
@@ -854,9 +860,16 @@ def _draw_page(
     y_dim_b2 = y_dim_b1 - 4.3
     y_dim_b3 = y_dim_b2 - 4.3
 
-    p_bl = to_long((-geom.l_tl, prof.z_day_tl - sec.t_day))
-    p_bc = to_long((0.0, prof.z_day_tim - sec.t_day))
-    p_br = to_long((geom.l_hl, prof.z_day_hl - sec.t_day))
+    # Eccentricity dimension e = dx_cong between road centerline X=0 and culvert center
+    if abs(geom.dx_cong) >= 0.05:
+        pe0 = to_long((0.0, geom.z_top_tim))
+        pe1 = to_long((geom.x_barrel_mid, geom.z_top_tim))
+        y_ecc = to_long((0.0, max(geom.z_top_tl, geom.z_top_tim, geom.z_top_hl)))[1] + 2.8
+        _draw_dim_h_mm(c, pe0[0], pe0[1], pe1[0], pe1[1], y_ecc, f"e={abs(geom.dx_cong):.2f}", color_mode, small_font=True)
+
+    p_bl = to_long((geom.x_barrel_tl, prof.z_day_tl - sec.t_day))
+    p_bc = to_long((geom.x_barrel_mid, prof.z_day_tim - sec.t_day))
+    p_br = to_long((geom.x_barrel_hl, prof.z_day_hl - sec.t_day))
     _draw_dim_h_mm(c, p_bl[0], p_bl[1], p_bc[0], p_bc[1], y_dim_b1, f"{geom.l_tl:.2f}", color_mode)
     _draw_dim_h_mm(c, p_bc[0], p_bc[1], p_br[0], p_br[1], y_dim_b1, f"{geom.l_hl:.2f}", color_mode)
 
@@ -918,7 +931,7 @@ def _draw_page(
         phd1 = to_long((x_hd, project.road.z_tim))
         _draw_dim_v_mm(c, phd0[0], phd0[1], phd1[0], phd1[1], phd0[0], f"{geom.h_dap_tim:.2f}", color_mode, text_side=-1, small_font=True)
     # 2. Clear culvert height H0 inside barrel
-    x_h0 = min(1.8, geom.l_hl * 0.25)
+    x_h0 = geom.x_barrel_mid + min(1.8, geom.l_hl * 0.25)
     ph0_b = to_long((x_h0, prof.z_day_tim))
     ph0_t = to_long((x_h0, prof.z_day_tim + sec.h0))
     _draw_dim_v_mm(c, ph0_b[0], ph0_b[1], ph0_t[0], ph0_t[1], ph0_b[0], f"H0={sec.h0:.2f}", color_mode, text_side=1, small_font=True)
@@ -1053,9 +1066,19 @@ def _draw_page(
     y_p_b2 = y_p_b1 - 4.2
     y_p_b3 = y_p_b2 - 4.2
 
-    p_pl = to_plan((-geom.l_tl, -b_half))
-    p_pc = to_plan((0.0, -b_half))
-    p_pr = to_plan((geom.l_hl, -b_half))
+    # Culvert center mark & eccentricity dim on Plan if shifted from road centerline
+    if abs(geom.dx_cong) >= 0.05:
+        _set_layer_style(c, "TIM_DUONG", color_mode)
+        pcm0 = to_plan((geom.x_barrel_mid, -b_half - 1.0))
+        pcm1 = to_plan((geom.x_barrel_mid, b_half + 1.0))
+        c.line(pcm0[0] * mm, pcm0[1] * mm, pcm1[0] * mm, pcm1[1] * mm)
+        pe_p0 = to_plan((0.0, b_half + 0.5))
+        pe_p1 = to_plan((geom.x_barrel_mid, b_half + 0.5))
+        _draw_dim_h_mm(c, pe_p0[0], pe_p0[1], pe_p1[0], pe_p1[1], to_plan((0.0, b_half))[1] + 4.2, f"e={abs(geom.dx_cong):.2f}", color_mode, small_font=True)
+
+    p_pl = to_plan((geom.x_barrel_tl, -b_half))
+    p_pc = to_plan((geom.x_barrel_mid, -b_half))
+    p_pr = to_plan((geom.x_barrel_hl, -b_half))
     _draw_dim_h_mm(c, p_pl[0], p_pl[1], p_pc[0], p_pc[1], y_p_b1, f"{geom.l_tl:.2f}", color_mode)
     _draw_dim_h_mm(c, p_pc[0], p_pc[1], p_pr[0], p_pr[1], y_p_b1, f"{geom.l_hl:.2f}", color_mode)
 
@@ -1105,16 +1128,16 @@ def _draw_page(
     _draw_dim_h_mm(c, po_l[0], po_l[1], po_r[0], po_r[1], y_p_b3, f"L_tổng={geom.x_outer_max - geom.x_outer_min:.2f}", color_mode)
 
     # Vertical (Y-width) dimensions on Plan View:
-    # 1. Culvert outer width B_tong inside barrel
-    x_bm = min(2.2, geom.l_hl * 0.3)
+    # 1. Culvert outer width B_tong inside barrel near culvert center
+    x_bm = geom.x_barrel_mid + min(2.2, geom.l_hl * 0.3)
     pb_b1 = to_plan((x_bm, -b_half))
     pb_b2 = to_plan((x_bm, b_half))
     _draw_dim_v_mm(c, pb_b1[0], pb_b1[1], pb_b2[0], pb_b2[1], pb_b1[0], f"B={sec.total_outer_width:.2f}", color_mode, text_side=1, small_font=True)
 
     # 2. Headwall total width B_td at TL
     if hw.has_tl:
-        phw_y1 = to_plan((-geom.l_tl, -half_hw))
-        phw_y2 = to_plan((-geom.l_tl, half_hw))
+        phw_y1 = to_plan((geom.x_barrel_tl, -half_hw))
+        phw_y2 = to_plan((geom.x_barrel_tl, half_hw))
         _draw_dim_v_mm(c, phw_y1[0], phw_y1[1], phw_y2[0], phw_y2[1], phw_y1[0] + 3.2, f"B_tđ={2 * half_hw:.2f}", color_mode, text_side=1, small_font=True)
 
     # 3. Left outer vertical dims: Apron/Riprap width B_sc_TL & Wingwall span B_tc_TL
@@ -1220,9 +1243,29 @@ def _draw_page(
     pt_ir1 = to_cs((half_b, z0 + sec.h0))
     _draw_dim_v_mm(c, pt_ir0[0], pt_ir0[1], pt_ir1[0], pt_ir1[1], pt_ir0[0] + 5.2, f"H0={sec.h0:.2f}", color_mode)
 
+    # Chamfer callouts right inside the first cell's top/bottom haunches
+    ctx, cty, cdx, cdy = sec.effective_chamfers()
+    u_first_l = -half_b + sec.t_vach_ngoai
+    if ctx > 1e-4 and cty > 1e-4:
+        p_ch_t = to_cs((u_first_l + ctx * 0.55, z0 + sec.h0 - cty * 0.55))
+        _draw_scaled_text(
+            c, f"Vát {ctx:.2f}×{cty:.2f}", p_ch_t[0] + 5.8, p_ch_t[1] - 1.4, 1.35,
+            width_factor=0.86, align="left", rgb=_aci_to_rgb(4, color_mode),
+        )
+        _set_layer_style(c, "KICH_THUOC", color_mode)
+        c.line(p_ch_t[0] * mm, p_ch_t[1] * mm, (p_ch_t[0] + 5.2) * mm, (p_ch_t[1] - 1.4) * mm)
+    if not sec.vat_doi_xung and cdx > 1e-4 and cdy > 1e-4:
+        p_ch_b = to_cs((u_first_l + cdx * 0.55, z0 + cdy * 0.55))
+        _draw_scaled_text(
+            c, f"Vát {cdx:.2f}×{cdy:.2f}", p_ch_b[0] + 5.8, p_ch_b[1] + 1.4, 1.35,
+            width_factor=0.86, align="left", rgb=_aci_to_rgb(4, color_mode),
+        )
+        _set_layer_style(c, "KICH_THUOC", color_mode)
+        c.line(p_ch_b[0] * mm, p_ch_b[1] * mm, (p_ch_b[0] + 5.2) * mm, (p_ch_b[1] + 1.4) * mm)
+
     note_cs = (
-        f"Nắp={sec.t_nap:.2f}m | Đáy={sec.t_day:.2f}m | Vách={sec.t_vach_ngoai:.2f}m | "
-        f"Vát={sec.vat_nach:.2f}m | Đệm={sec.t_dem_than:.2f}m"
+        f"Nắp={sec.t_nap:.2f} | Đáy={sec.t_day:.2f} | Vách={sec.t_vach_ngoai:.2f} | "
+        f"Vát: {sec.chamfer_label()} | Đệm={sec.t_dem_than:.2f}m"
     )
     box_w_cs = layout.cs_box_mm[2] - layout.cs_box_mm[0] - 4.0
     wf_note = min(1.0, box_w_cs / max(measure_text_width_mm(note_cs, 1.55, False), 1e-6))

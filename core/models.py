@@ -38,6 +38,12 @@ class CulvertInfo(_SafeModel):
         default="auto",
         description="auto = Tự động giao taluy, manual = Nhập đo thực tế",
     )
+    dx_cong: float = Field(
+        default=0.0,
+        ge=-30.0,
+        le=30.0,
+        description="Độ dịch toàn bộ cống so với tim đường (m): âm = Trái/TL, dương = Phải/HL",
+    )
 
     @field_validator("ty_le")
     @classmethod
@@ -55,8 +61,14 @@ class RoadEmbankment(_SafeModel):
     b_phai: float = Field(default=6.0, gt=0.5, description="Bề rộng nửa nền đường phải (m)")
     b_mat_trai: float = Field(default=3.5, ge=0.0, description="Bề rộng phần xe chạy trái (m)")
     b_mat_phai: float = Field(default=3.5, ge=0.0, description="Bề rộng phần xe chạy phải (m)")
-    b_le_giaco_trai: float = Field(default=1.5, ge=0.0, description="Bề rộng lề gia cố trái (m)")
-    b_le_giaco_phai: float = Field(default=1.5, ge=0.0, description="Bề rộng lề gia cố phải (m)")
+    b_le_giaco_trai: float = Field(default=1.5, ge=0.0, description="Bề rộng lề gia cố / rãnh đan trái (m)")
+    b_le_giaco_phai: float = Field(default=1.5, ge=0.0, description="Bề rộng lề gia cố / rãnh đan phải (m)")
+    b_le_dat_trai: float = Field(default=1.0, ge=0.0, description="Bề rộng lề đất / vỉa hè trái (m)")
+    b_le_dat_phai: float = Field(default=1.0, ge=0.0, description="Bề rộng lề đất / vỉa hè phải (m)")
+    i_mat_trai_pct: float = Field(default=2.0, description="Độ dốc ngang mặt đường trái (%)")
+    i_mat_phai_pct: float = Field(default=2.0, description="Độ dốc ngang mặt đường phải (%)")
+    i_le_trai_pct: float = Field(default=2.0, description="Độ dốc ngang lề trái (%)")
+    i_le_phai_pct: float = Field(default=2.0, description="Độ dốc ngang lề phải (%)")
     z_tim: float = Field(default=10.0, description="Cao độ tim đường (m)")
     z_vai_trai: float = Field(default=9.88, description="Cao độ vai đường trái (m)")
     z_vai_phai: float = Field(default=9.88, description="Cao độ vai đường phải (m)")
@@ -106,8 +118,50 @@ class CulvertSection(_SafeModel):
     t_day: float = Field(default=0.25, gt=0.05, description="Chiều dày bản đáy t_b (m)")
     t_vach_ngoai: float = Field(default=0.25, gt=0.05, description="Chiều dày vách ngoài t_w (m)")
     t_vach_giua: float = Field(default=0.25, gt=0.05, description="Chiều dày vách giữa t_wm (m)")
-    vat_nach: float = Field(default=0.20, ge=0.0, description="Vát nách c x c (m)")
+    vat_nach: float = Field(default=0.20, ge=0.0, description="Vát nách mặc định c x c (m)")
+    vat_doi_xung: bool = Field(default=True, description="Vát nách trên = vát nách dưới")
+    vat_tren_ngang: float = Field(default=0.20, ge=0.0, description="Kích thước vát nách trên theo phương ngang (m)")
+    vat_tren_dung: float = Field(default=0.20, ge=0.0, description="Kích thước vát nách trên theo phương đứng (m)")
+    vat_duoi_ngang: float = Field(default=0.20, ge=0.0, description="Kích thước vát nách dưới theo phương ngang (m)")
+    vat_duoi_dung: float = Field(default=0.20, ge=0.0, description="Kích thước vát nách dưới theo phương đứng (m)")
     t_dem_than: float = Field(default=0.15, ge=0.0, description="Lớp đệm móng thân cống (m)")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _sync_legacy_chamfer(cls, data: Any) -> Any:
+        """Tương thích ngược JSON cũ chỉ có `vat_nach`: tự điền 4 kích thước vát trên/dưới."""
+        if not isinstance(data, dict):
+            return data
+        out = dict(data)
+        if "vat_nach" in out:
+            c = float(out["vat_nach"])
+            out.setdefault("vat_tren_ngang", c)
+            out.setdefault("vat_tren_dung", c)
+            out.setdefault("vat_duoi_ngang", c)
+            out.setdefault("vat_duoi_dung", c)
+        return out
+
+    def effective_chamfers(self) -> tuple[float, float, float, float]:
+        """Trả về (c_tren_ngang, c_tren_dung, c_duoi_ngang, c_duoi_dung) đã giới hạn an toàn theo B0, H0."""
+        max_x = self.b0 * 0.45
+        max_y = self.h0 * 0.45
+        ctx = min(max(0.0, self.vat_tren_ngang), max_x)
+        cty = min(max(0.0, self.vat_tren_dung), max_y)
+        if self.vat_doi_xung:
+            cdx, cdy = ctx, cty
+        else:
+            cdx = min(max(0.0, self.vat_duoi_ngang), max_x)
+            cdy = min(max(0.0, self.vat_duoi_dung), max_y)
+        return (ctx, cty, cdx, cdy)
+
+    def chamfer_label(self) -> str:
+        """Chuỗi mô tả kích thước vát cống gọn gàng để hiển thị trên bản vẽ & bảng thông số."""
+        ctx, cty, cdx, cdy = self.effective_chamfers()
+        if max(ctx, cty, cdx, cdy) < 1e-4:
+            return "Không vát"
+        if abs(ctx - cdx) < 1e-4 and abs(cty - cdy) < 1e-4:
+            return f"{ctx:.2f}×{cty:.2f}m"
+        return f"Trên {ctx:.2f}×{cty:.2f} / Dưới {cdx:.2f}×{cdy:.2f}m"
 
     @property
     def total_outer_width(self) -> float:

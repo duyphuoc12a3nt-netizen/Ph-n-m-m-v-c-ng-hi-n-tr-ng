@@ -386,6 +386,50 @@ def test_6_cad_style_profile_conformance() -> None:
     print("[PASS] Test 6: All 255 CTB colors & every DXF/PDF Layer lineweight match core/ctb_profile.json (TDIC-plot.ctb)!")
 
 
+def test_7_asymmetric_chamfers_and_culvert_shift() -> None:
+    """Test 7: Khai báo vát cống bất đối xứng (trên 0.35x0.25, dưới 0.20x0.20) và dịch cả cống +2.50 m sang Phải."""
+    proj = CulvertProject()
+    proj.info.dx_cong = 2.50
+    proj.section.vat_doi_xung = False
+    proj.section.vat_tren_ngang = 0.35
+    proj.section.vat_tren_dung = 0.25
+    proj.section.vat_duoi_ngang = 0.20
+    proj.section.vat_duoi_dung = 0.20
+
+    # Verify JSON round-trip & legacy vat_nach fallback
+    reloaded = CulvertProject.from_json(proj.to_json())
+    assert abs(reloaded.info.dx_cong - 2.50) < 1e-6
+    assert reloaded.section.effective_chamfers() == (0.35, 0.25, 0.20, 0.20)
+
+    geom = compute_geometry(reloaded)
+    assert abs(geom.x_barrel_mid - 2.50) < 1e-6
+    assert abs((geom.x_barrel_hl - geom.x_barrel_tl) - geom.l_total) < 1e-6
+    # Cell opening should have 8 distinct chamfered vertices
+    assert len(geom.cross_section.cell_openings[0]) == 8
+
+    dxf_path = OUT_DIR / "test7_shifted_chamfer.dxf"
+    pdf_path = OUT_DIR / "test7_shifted_chamfer_COLOR.pdf"
+    export_dxf(reloaded, geom=geom, output_path=dxf_path)
+    export_pdf(reloaded, geom=geom, output_path=pdf_path, color_mode="color")
+
+    doc = ezdxf.readfile(str(dxf_path))
+    assert len(doc.audit().errors) == 0, f"DXF audit errors: {doc.audit().errors}"
+
+    pdoc = pymupdf.open(str(pdf_path))
+    txt = pdoc[0].get_text()
+    assert "e=2.50" in txt, "Eccentricity dimension e=2.50 missing from PDF!"
+    assert "Vát 0.35×0.25" in txt, "Top chamfer callout missing from PDF!"
+    assert "Vát 0.20×0.20" in txt, "Bottom chamfer callout missing from PDF!"
+    pdoc.close()
+
+    png_a3 = render_a3_sheet_png(reloaded, geom, color_mode="color", dpi=150)
+    (OUT_DIR / "test7_shifted_chamfer_a3.png").write_bytes(png_a3)
+
+    print(
+        "[PASS] Test 7: Asymmetric chamfers (0.35x0.25 / 0.20x0.20) & culvert shift dx=+2.50m verified in DXF & PDF!"
+    )
+
+
 if __name__ == "__main__":
     test_1_standard_box_culvert()
     test_2_titleblock_dimensions_at_1_100()
@@ -393,4 +437,5 @@ if __name__ == "__main__":
     test_4_batch_excel_5_culverts()
     test_5_custom_company_logo_7_staff_and_json_compat()
     test_6_cad_style_profile_conformance()
-    print("\nALL 6 ACCEPTANCE TESTS PASSED SUCCESSFULLY!")
+    test_7_asymmetric_chamfers_and_culvert_shift()
+    print("\nALL 7 ACCEPTANCE TESTS PASSED SUCCESSFULLY!")

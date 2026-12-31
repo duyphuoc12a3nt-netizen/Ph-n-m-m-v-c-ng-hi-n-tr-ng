@@ -150,6 +150,10 @@ class CulvertGeometry:
     """Toàn bộ kết quả tính toán hình học của một cống."""
 
     # Computed summary dimensions
+    dx_cong: float
+    x_barrel_tl: float
+    x_barrel_mid: float
+    x_barrel_hl: float
     l_tl: float
     l_hl: float
     l_total: float
@@ -283,13 +287,12 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     m_trai_eff = m_trai / sin_a
     m_phai_eff = m_phai / sin_a
 
-    # Culvert outer roof elevations at TL, Tim, HL
+    # Culvert outer roof elevations at TL, Mid (culvert center), HL
     z_top_tl = prof.z_day_tl + sec.h0 + sec.t_nap
     z_top_tim = prof.z_day_tim + sec.h0 + sec.t_nap
     z_top_hl = prof.z_day_hl + sec.h0 + sec.t_nap
-    h_dap_tim = road.z_tim - z_top_tim
 
-    # Determine barrel lengths L_TL and L_HL
+    # Determine barrel lengths L_TL and L_HL (computed at centered baseline, then shifted rigidly by dx_cong)
     if info.che_do_chieu_dai == "auto":
         l_tl = b_trai_eff + m_trai_eff * max(0.0, z_vai_trai - z_top_tl)
         l_hl = b_phai_eff + m_phai_eff * max(0.0, z_vai_phai - z_top_hl)
@@ -298,6 +301,22 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     else:
         l_tl = prof.l_tl
         l_hl = prof.l_hl
+
+    dx_cong = float(info.dx_cong)
+    x_barrel_mid = dx_cong
+    x_barrel_tl = dx_cong - l_tl
+    x_barrel_hl = dx_cong + l_hl
+
+    # Compute culvert roof elevation directly under road centerline X = 0 (for cover check)
+    if x_barrel_tl <= 0.0 <= x_barrel_mid and l_tl > 1e-6:
+        t_cl = (0.0 - x_barrel_tl) / l_tl
+        z_top_at_road_cl = z_top_tl + t_cl * (z_top_tim - z_top_tl)
+    elif x_barrel_mid < 0.0 <= x_barrel_hl and l_hl > 1e-6:
+        t_cl = (0.0 - x_barrel_mid) / l_hl
+        z_top_at_road_cl = z_top_tim + t_cl * (z_top_hl - z_top_tim)
+    else:
+        z_top_at_road_cl = z_top_tim
+    h_dap_tim = road.z_tim - z_top_at_road_cl
 
     l_total = l_tl + l_hl
     i1_pct = (prof.z_day_tl - prof.z_day_tim) / max(l_tl, 1e-6) * 100.0
@@ -344,42 +363,42 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
         z_lp = road.z_tim + (z_vai_phai - road.z_tim) * ((b_mat_phai + b_le_phai) / b_phai)
         pavement_marks.append((x_lp, z_lp))
 
-    # Barrel longitudinal polygons (3-point profile supports sagged culverts!)
+    # Barrel longitudinal polygons (shifted rigidly by dx_cong; 3-point profile supports sagged culverts)
     invert_line: list[Point2D] = [
-        (-l_tl, prof.z_day_tl),
-        (0.0, prof.z_day_tim),
-        (l_hl, prof.z_day_hl),
+        (x_barrel_tl, prof.z_day_tl),
+        (x_barrel_mid, prof.z_day_tim),
+        (x_barrel_hl, prof.z_day_hl),
     ]
     soffit_line: list[Point2D] = [
-        (-l_tl, prof.z_day_tl + sec.h0),
-        (0.0, prof.z_day_tim + sec.h0),
-        (l_hl, prof.z_day_hl + sec.h0),
+        (x_barrel_tl, prof.z_day_tl + sec.h0),
+        (x_barrel_mid, prof.z_day_tim + sec.h0),
+        (x_barrel_hl, prof.z_day_hl + sec.h0),
     ]
     roof_slab: Polygon2D = [
-        (-l_tl, prof.z_day_tl + sec.h0),
-        (0.0, prof.z_day_tim + sec.h0),
-        (l_hl, prof.z_day_hl + sec.h0),
-        (l_hl, z_top_hl),
-        (0.0, z_top_tim),
-        (-l_tl, z_top_tl),
+        (x_barrel_tl, prof.z_day_tl + sec.h0),
+        (x_barrel_mid, prof.z_day_tim + sec.h0),
+        (x_barrel_hl, prof.z_day_hl + sec.h0),
+        (x_barrel_hl, z_top_hl),
+        (x_barrel_mid, z_top_tim),
+        (x_barrel_tl, z_top_tl),
     ]
     base_slab: Polygon2D = [
-        (-l_tl, prof.z_day_tl),
-        (0.0, prof.z_day_tim),
-        (l_hl, prof.z_day_hl),
-        (l_hl, prof.z_day_hl - sec.t_day),
-        (0.0, prof.z_day_tim - sec.t_day),
-        (-l_tl, prof.z_day_tl - sec.t_day),
+        (x_barrel_tl, prof.z_day_tl),
+        (x_barrel_mid, prof.z_day_tim),
+        (x_barrel_hl, prof.z_day_hl),
+        (x_barrel_hl, prof.z_day_hl - sec.t_day),
+        (x_barrel_mid, prof.z_day_tim - sec.t_day),
+        (x_barrel_tl, prof.z_day_tl - sec.t_day),
     ]
     bedding_barrel: Polygon2D = []
     if sec.t_dem_than > 0:
         bedding_barrel = [
-            (-l_tl, prof.z_day_tl - sec.t_day),
-            (0.0, prof.z_day_tim - sec.t_day),
-            (l_hl, prof.z_day_hl - sec.t_day),
-            (l_hl, prof.z_day_hl - sec.t_day - sec.t_dem_than),
-            (0.0, prof.z_day_tim - sec.t_day - sec.t_dem_than),
-            (-l_tl, prof.z_day_tl - sec.t_day - sec.t_dem_than),
+            (x_barrel_tl, prof.z_day_tl - sec.t_day),
+            (x_barrel_mid, prof.z_day_tim - sec.t_day),
+            (x_barrel_hl, prof.z_day_hl - sec.t_day),
+            (x_barrel_hl, prof.z_day_hl - sec.t_day - sec.t_dem_than),
+            (x_barrel_mid, prof.z_day_tim - sec.t_day - sec.t_dem_than),
+            (x_barrel_tl, prof.z_day_tl - sec.t_day - sec.t_dem_than),
         ]
 
     # Headwalls (longitudinal)
@@ -387,32 +406,32 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     hw_hl_polys: list[Polygon2D] = []
     hw_hidden: list[tuple[Point2D, Point2D]] = []
 
-    x_hw_tl_out = -l_tl
+    x_hw_tl_out = x_barrel_tl
     if hw.has_tl:
-        x_hw_tl_out = -l_tl - hw.t_td
+        x_hw_tl_out = x_barrel_tl - hw.t_td
         d_m = max(hw.d_mong, sec.t_day + sec.t_dem_than)
         # Upper headwall curb above soffit
         hw_tl_polys.append(
-            _make_rect(x_hw_tl_out, prof.z_day_tl + sec.h0, -l_tl, z_top_tl + hw.h_go)
+            _make_rect(x_hw_tl_out, prof.z_day_tl + sec.h0, x_barrel_tl, z_top_tl + hw.h_go)
         )
         # Lower headwall foundation below invert
         hw_tl_polys.append(
-            _make_rect(x_hw_tl_out, prof.z_day_tl - d_m, -l_tl, prof.z_day_tl)
+            _make_rect(x_hw_tl_out, prof.z_day_tl - d_m, x_barrel_tl, prof.z_day_tl)
         )
         # Hidden vertical projection of headwall cheek across opening
         hw_hidden.append(
             ((x_hw_tl_out, prof.z_day_tl), (x_hw_tl_out, prof.z_day_tl + sec.h0))
         )
 
-    x_hw_hl_out = l_hl
+    x_hw_hl_out = x_barrel_hl
     if hw.has_hl:
-        x_hw_hl_out = l_hl + hw.t_td
+        x_hw_hl_out = x_barrel_hl + hw.t_td
         d_m = max(hw.d_mong, sec.t_day + sec.t_dem_than)
         hw_hl_polys.append(
-            _make_rect(l_hl, prof.z_day_hl + sec.h0, x_hw_hl_out, z_top_hl + hw.h_go)
+            _make_rect(x_barrel_hl, prof.z_day_hl + sec.h0, x_hw_hl_out, z_top_hl + hw.h_go)
         )
         hw_hl_polys.append(
-            _make_rect(l_hl, prof.z_day_hl - d_m, x_hw_hl_out, prof.z_day_hl)
+            _make_rect(x_barrel_hl, prof.z_day_hl - d_m, x_hw_hl_out, prof.z_day_hl)
         )
         hw_hidden.append(
             ((x_hw_hl_out, prof.z_day_hl), (x_hw_hl_out, prof.z_day_hl + sec.h0))
@@ -538,8 +557,8 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
 
     # Collect longitudinal extents
     struct_x_pts = [
-        -l_tl,
-        l_hl,
+        x_barrel_tl,
+        x_barrel_hl,
         x_hw_tl_out,
         x_hw_hl_out,
         x_ww_tl_end,
@@ -616,15 +635,15 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     # ------------------------------------------------------------------
     b_tong = sec.total_outer_width
     half_b = b_tong / 2.0
-    barrel_outer = _make_rect(-l_tl, -half_b, l_hl, half_b)
+    barrel_outer = _make_rect(x_barrel_tl, -half_b, x_barrel_hl, half_b)
 
     # Hidden lines for inner faces of culvert walls in plan
     barrel_hidden: list[tuple[Point2D, Point2D]] = []
     y_cursor = -half_b + sec.t_vach_ngoai
     for cell_idx in range(sec.so_cua):
-        barrel_hidden.append(((-l_tl, y_cursor), (l_hl, y_cursor)))
+        barrel_hidden.append(((x_barrel_tl, y_cursor), (x_barrel_hl, y_cursor)))
         y_cursor += sec.b0
-        barrel_hidden.append(((-l_tl, y_cursor), (l_hl, y_cursor)))
+        barrel_hidden.append(((x_barrel_tl, y_cursor), (x_barrel_hl, y_cursor)))
         if cell_idx < sec.so_cua - 1:
             y_cursor += sec.t_vach_giua
 
@@ -632,9 +651,9 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     plan_hw_hl = None
     half_hw = half_b + hw.e_vai
     if hw.has_tl:
-        plan_hw_tl = _make_rect(x_hw_tl_out, -half_hw, -l_tl, half_hw)
+        plan_hw_tl = _make_rect(x_hw_tl_out, -half_hw, x_barrel_tl, half_hw)
     if hw.has_hl:
-        plan_hw_hl = _make_rect(l_hl, -half_hw, x_hw_hl_out, half_hw)
+        plan_hw_hl = _make_rect(x_barrel_hl, -half_hw, x_hw_hl_out, half_hw)
 
     # Wingwalls in plan (flared at goc_loe)
     tan_a = math.tan(math.radians(ww.goc_loe))
@@ -801,26 +820,27 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
         else []
     )
 
-    # Chamfered cell openings
-    c = min(sec.vat_nach, sec.b0 * 0.35, sec.h0 * 0.35)
+    # Chamfered cell openings (supports separate top & bottom horizontal/vertical haunches!)
+    ctx, cty, cdx, cdy = sec.effective_chamfers()
     cells: list[Polygon2D] = []
     u_cur = -half_b + sec.t_vach_ngoai
     for cell_idx in range(sec.so_cua):
         u0, u1 = u_cur, u_cur + sec.b0
         z_bot, z_top = z0, z0 + sec.h0
-        if c > 1e-4:
-            poly = [
-                (u0 + c, z_bot),
-                (u1 - c, z_bot),
-                (u1, z_bot + c),
-                (u1, z_top - c),
-                (u1 - c, z_top),
-                (u0 + c, z_top),
-                (u0, z_top - c),
-                (u0, z_bot + c),
-            ]
+        poly: Polygon2D = []
+        # Bottom-left -> Bottom-right
+        if cdx > 1e-4 and cdy > 1e-4:
+            poly.extend([(u0 + cdx, z_bot), (u1 - cdx, z_bot), (u1, z_bot + cdy)])
         else:
-            poly = _make_rect(u0, z_bot, u1, z_top)
+            poly.extend([(u0, z_bot), (u1, z_bot)])
+        # Top-right -> Top-left
+        if ctx > 1e-4 and cty > 1e-4:
+            poly.extend([(u1, z_top - cty), (u1 - ctx, z_top), (u0 + ctx, z_top), (u0, z_top - cty)])
+        else:
+            poly.extend([(u1, z_top), (u0, z_top)])
+        # Close back to bottom-left corner
+        if cdx > 1e-4 and cdy > 1e-4:
+            poly.append((u0, z_bot + cdy))
         cells.append(poly)
         u_cur = u1 + sec.t_vach_giua
 
@@ -843,6 +863,10 @@ def compute_geometry(project: CulvertProject) -> CulvertGeometry:
     layout = compute_a3_layout(info.ty_le, long_geom, plan_geom, cs_geom)
 
     return CulvertGeometry(
+        dx_cong=dx_cong,
+        x_barrel_tl=x_barrel_tl,
+        x_barrel_mid=x_barrel_mid,
+        x_barrel_hl=x_barrel_hl,
         l_tl=l_tl,
         l_hl=l_hl,
         l_total=l_total,
